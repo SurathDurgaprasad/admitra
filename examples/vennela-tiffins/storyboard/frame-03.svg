@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" lang="te">
+<title>Scene 3 of 7 (offer), 4.5s</title>
+<style>
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 600; font-display: block; src: url('../assets/fonts/anek-telugu-telugu-600-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 600; font-display: block; src: url('../assets/fonts/anek-telugu-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 800; font-display: block; src: url('../assets/fonts/anek-telugu-telugu-800-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 800; font-display: block; src: url('../assets/fonts/anek-telugu-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-400-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+.te { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 32px; fill: #F3F5EF; }
+.en { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 14px; fill: #F3F5EF; opacity: 0.85; }
+.meta { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 700; font-size: 15px; fill: #F3F5EF; }
+.tag { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 12px; fill: #F3F5EF; }
+</style>
+<defs><pattern id="mg" width="30" height="30" patternUnits="userSpaceOnUse">
+  <path d="M15 5.3999999999999995 Q20.4 9.600000000000001 24.6 15 Q20.4 20.4 15 24.6 Q9.600000000000001 20.4 5.3999999999999995 15 Q9.600000000000001 9.600000000000001 15 5.3999999999999995 Z" fill="none" stroke="#F2B705" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="15" cy="15" r="2.08" fill="#F3F5EF"/>
+  <circle cx="0" cy="0" r="1.6" fill="#F3F5EF"/><circle cx="30" cy="0" r="1.6" fill="#F3F5EF"/>
+  <circle cx="0" cy="30" r="1.6" fill="#F3F5EF"/><circle cx="30" cy="30" r="1.6" fill="#F3F5EF"/>
+</pattern></defs>
+<rect width="360" height="640" fill="#B3122E"/>
+<rect width="360" height="96" fill="url(#mg)" opacity="0.9"/>
+<rect x="20" y="112" width="320" height="2" fill="#F2B705"/>
+<text x="28" y="146" class="meta">Scene 3 of 7: offer</text>
+<text x="332" y="146" class="meta" text-anchor="end">4.5s</text>
+  <text x="28" y="214" class="te">ఈ సంక్రాంతి వారం</text>
+  <text x="28" y="257" class="te">ప్రతి బ్రేక్‌ఫాస్ట్</text>
+  <text x="28" y="300" class="te">ప్లేట్‌తో ఫిల్టర్</text>
+  <text x="28" y="343" class="te">కాఫీ ఉచితం</text>
+  <text x="28" y="393" class="en">Free filter coffee with every</text>
+  <text x="28" y="413" class="en">breakfast plate this Sankranti</text>
+  <text x="28" y="433" class="en">week</text>
+<rect x="20" y="582" width="320" height="2" fill="#F2B705"/>
+<text x="28" y="610" class="tag">8s to 12.5s. Telugu needs native review.</text>
+</svg>

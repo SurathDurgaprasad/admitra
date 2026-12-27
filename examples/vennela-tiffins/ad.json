@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "generator": "admitra 0.1.0",
+    "provider": "template",
+    "businessName": "Vennela Tiffins",
+    "tone": "friendly",
+    "lengthSeconds": 30,
+    "reviewStatus": "needs native-speaker review"
+  },
+  "brief": {
+    "businessName": {
+      "en": "Vennela Tiffins",
+      "te": "వెన్నెల టిఫిన్స్",
+      "teSource": "brief"
+    },
+    "offer": {
+      "en": "Free filter coffee with every breakfast plate this Sankranti week",
+      "te": "ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం",
+      "teSource": "brief"
+    },
+    "audience": {
+      "en": "Office-goers and families in the neighbourhood",
+      "te": "ఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు",
+      "teSource": "brief"
+    },
+    "cta": {
+      "en": "Visit us or call to order ahead",
+      "te": "మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి",
+      "teSource": "brief"
+    },
+    "tone": "friendly",
+    "lengthSeconds": 30,
+    "phone": "+91 90000 00012",
+    "facts": [
+      {
+        "en": "Open from 6:30 AM",
+        "te": "ఉదయం 6:30 నుండి తెరిచి ఉంటాం",
+        "teSource": "brief"
+      },
+      {
+        "en": "Idli, dosa and pesarattu made fresh every morning",
+        "te": "ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు",
+        "teSource": "brief"
+      },
+      {
+        "en": "Parcel available",
+        "te": "పార్శిల్ సౌకర్యం ఉంది",
+        "teSource": "brief"
+      }
+    ],
+    "hashtags": [
+      "VennelaTiffins",
+      "SankrantiBreakfast"
+    ]
+  },
+  "script": {
+    "totalSec": 30,
+    "scenes": [
+      {
+        "index": 0,
+        "type": "hook",
+        "durationSec": 4,
+        "startSec": 0,
+        "endSec": 4,
+        "visual": "Warm morning light on the Vennela Tiffins shopfront; the signboard comes into focus.",
+        "voiceover": {
+          "te": "మీ కోసం ఒక మంచి వార్త!",
+          "en": "Good news for you!",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "మీ కోసం ఒక మంచి వార్త!",
+          "en": "Good news for you!",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 1,
+        "type": "intro",
+        "durationSec": 4,
+        "startSec": 4,
+        "endSec": 8,
+        "visual": "Owner or staff greets the camera at the Vennela Tiffins counter.",
+        "voiceover": {
+          "te": "వెన్నెల టిఫిన్స్ మీకు అందిస్తోంది:",
+          "en": "Vennela Tiffins brings you:",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "వెన్నెల టిఫిన్స్",
+          "en": "Vennela Tiffins",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 2,
+        "type": "offer",
+        "durationSec": 4.5,
+        "startSec": 8,
+        "endSec": 12.5,
+        "visual": "Hero shot that shows the offer exactly as the brief describes it: Free filter coffee with every breakfast plate this Sankranti week.",
+        "voiceover": {
+          "te": "ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం",
+          "en": "Free filter coffee with every breakfast plate this Sankranti week",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం",
+          "en": "Free filter coffee with every breakfast plate this Sankranti week",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 3,
+        "type": "fact",
+        "factIndex": 0,
+        "durationSec": 4.5,
+        "startSec": 12.5,
+        "endSec": 17,
+        "visual": "Close-up that supports this fact from the brief: Open from 6:30 AM.",
+        "voiceover": {
+          "te": "ఉదయం 6:30 నుండి తెరిచి ఉంటాం",
+          "en": "Open from 6:30 AM",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "ఉదయం 6:30 నుండి తెరిచి ఉంటాం",
+          "en": "Open from 6:30 AM",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 4,
+        "type": "fact",
+        "factIndex": 1,
+        "durationSec": 4.5,
+        "startSec": 17,
+        "endSec": 21.5,
+        "visual": "Close-up that supports this fact from the brief: Idli, dosa and pesarattu made fresh every morning.",
+        "voiceover": {
+          "te": "ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు",
+          "en": "Idli, dosa and pesarattu made fresh every morning",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు",
+          "en": "Idli, dosa and pesarattu made fresh every morning",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 5,
+        "type": "fact",
+        "factIndex": 2,
+        "durationSec": 4,
+        "startSec": 21.5,
+        "endSec": 25.5,
+        "visual": "Close-up that supports this fact from the brief: Parcel available.",
+        "voiceover": {
+          "te": "పార్శిల్ సౌకర్యం ఉంది",
+          "en": "Parcel available",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "పార్శిల్ సౌకర్యం ఉంది",
+          "en": "Parcel available",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      },
+      {
+        "index": 6,
+        "type": "cta",
+        "durationSec": 4.5,
+        "startSec": 25.5,
+        "endSec": 30,
+        "visual": "End card: Vennela Tiffins name, phone number +91 90000 00012 and the call to action.",
+        "voiceover": {
+          "te": "మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012",
+          "en": "Visit us or call to order ahead. Phone: +91 90000 00012",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        },
+        "onscreen": {
+          "te": "కాల్ చేయండి: +91 90000 00012",
+          "en": "Call: +91 90000 00012",
+          "needsNativeReview": true,
+          "reviewStatus": "needs native-speaker review",
+          "teSource": "template"
+        }
+      }
+    ]
+  },
+  "captions": {
+    "instagram": {
+      "te": "మీ కోసం ఒక మంచి వార్త!\nవెన్నెల టిఫిన్స్: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం\n• ఉదయం 6:30 నుండి తెరిచి ఉంటాం\n• ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు\n• పార్శిల్ సౌకర్యం ఉంది\nమా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి\nమరిన్ని వివరాలకు కాల్ చేయండి: +91 90000 00012",
+      "en": "Good news for you!\nVennela Tiffins: Free filter coffee with every breakfast plate this Sankranti week\n• Open from 6:30 AM\n• Idli, dosa and pesarattu made fresh every morning\n• Parcel available\nVisit us or call to order ahead\nFor more details, call: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template",
+      "hashtags": [
+        "#VennelaTiffins",
+        "#SankrantiBreakfast",
+        "#ShopLocal",
+        "#Telugu"
+      ]
+    },
+    "facebook": {
+      "te": "మీ కోసం ఒక మంచి వార్త!\nవెన్నెల టిఫిన్స్ మీకు అందిస్తోంది:\nఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం\nఉదయం 6:30 నుండి తెరిచి ఉంటాం. ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు. పార్శిల్ సౌకర్యం ఉంది\nఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు కోసం ప్రత్యేకం.\nమా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి\nవెన్నెల టిఫిన్స్ లో మిమ్మల్ని కలవడానికి ఎదురుచూస్తున్నాం.\nమరిన్ని వివరాలకు కాల్ చేయండి: +91 90000 00012",
+      "en": "Good news for you!\nVennela Tiffins brings you:\nFree filter coffee with every breakfast plate this Sankranti week\nOpen from 6:30 AM. Idli, dosa and pesarattu made fresh every morning. Parcel available\nSpecially for Office-goers and families in the neighbourhood.\nVisit us or call to order ahead\nWe look forward to seeing you at Vennela Tiffins.\nFor more details, call: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template",
+      "hashtags": [
+        "#VennelaTiffins",
+        "#SankrantiBreakfast",
+        "#ShopLocal"
+      ]
+    }
+  },
+  "whatsapp": [
+    {
+      "id": "wa-1",
+      "te": "నమస్కారం! వెన్నెల టిఫిన్స్ నుండి: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం. వివరాలకు కాల్ చేయండి: +91 90000 00012",
+      "en": "Hello! From Vennela Tiffins: Free filter coffee with every breakfast plate this Sankranti week. For details, call: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template"
+    },
+    {
+      "id": "wa-2",
+      "te": "ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం — వెన్నెల టిఫిన్స్. మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012",
+      "en": "Free filter coffee with every breakfast plate this Sankranti week — Vennela Tiffins. Visit us or call to order ahead. Phone: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template"
+    },
+    {
+      "id": "wa-3",
+      "te": "మీకు తెలుసా? ఉదయం 6:30 నుండి తెరిచి ఉంటాం. వెన్నెల టిఫిన్స్ | +91 90000 00012",
+      "en": "Did you know? Open from 6:30 AM. Vennela Tiffins | +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template"
+    },
+    {
+      "id": "wa-4",
+      "te": "ఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు కోసం: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం. ఇప్పుడే సంప్రదించండి: +91 90000 00012",
+      "en": "For Office-goers and families in the neighbourhood: Free filter coffee with every breakfast plate this Sankranti week. Get in touch now: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template"
+    },
+    {
+      "id": "wa-5",
+      "te": "వెన్నెల టిఫిన్స్: మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012",
+      "en": "Vennela Tiffins: Visit us or call to order ahead. Phone: +91 90000 00012",
+      "needsNativeReview": true,
+      "reviewStatus": "needs native-speaker review",
+      "teSource": "template"
+    }
+  ],
+  "poster": {
+    "name": {
+      "te": "వెన్నెల టిఫిన్స్",
+      "en": "Vennela Tiffins"
+    },
+    "headline": {
+      "te": "ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం",
+      "en": "Free filter coffee with every breakfast plate this Sankranti week"
+    },
+    "facts": [
+      {
+        "te": "ఉదయం 6:30 నుండి తెరిచి ఉంటాం",
+        "en": "Open from 6:30 AM"
+      },
+      {
+        "te": "ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు",
+        "en": "Idli, dosa and pesarattu made fresh every morning"
+      },
+      {
+        "te": "పార్శిల్ సౌకర్యం ఉంది",
+        "en": "Parcel available"
+      }
+    ],
+    "cta": {
+      "te": "మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి",
+      "en": "Visit us or call to order ahead"
+    },
+    "callLabel": {
+      "te": "కాల్ చేయండి",
+      "en": "Call"
+    },
+    "phone": "+91 90000 00012"
+  },
+  "warnings": []
+}

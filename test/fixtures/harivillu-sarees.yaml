@@ -1,0 +1,15 @@
+# Test fixture — invented business and phone number.
+business_name: Harivillu Sarees
+business_name_te: హరివిల్లు శారీస్
+offer: Pongal collection - 20% off on cotton sarees till 15 January
+offer_te: పొంగల్ కలెక్షన్ - కాటన్ చీరలపై 20% తగ్గింపు, జనవరి 15 వరకు
+audience: Families shopping for the festival
+audience_te: పండుగకు షాపింగ్ చేసే కుటుంబాలు
+tone: festive
+length_seconds: 20
+call_to_action: Visit our shop today
+call_to_action_te: ఈ రోజే మా షాప్‌కు రండి
+phone: "+91 90000 00034"
+facts:
+  - en: Over 200 handloom designs
+    te: 200కు పైగా చేనేత డిజైన్లు

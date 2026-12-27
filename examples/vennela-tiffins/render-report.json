@@ -1,0 +1,32 @@
+{
+  "teluguFontLoaded": true,
+  "loadedTeluguFaces": [
+    "Anek Telugu 600",
+    "Anek Telugu 800",
+    "Noto Sans Telugu 700"
+  ],
+  "shaping": {
+    "cluster": 38.21875,
+    "separate": 125.34375
+  },
+  "headlineFits": [
+    {
+      "poster": "1080x1080",
+      "id": "headline",
+      "size": 66,
+      "fits": true
+    },
+    {
+      "poster": "1080x1920",
+      "id": "headline",
+      "size": 114,
+      "fits": true
+    },
+    {
+      "poster": "1200x628",
+      "id": "headline",
+      "size": 72,
+      "fits": true
+    }
+  ]
+}

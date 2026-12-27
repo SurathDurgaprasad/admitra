@@ -1,0 +1,54 @@
+﻿id,file,key,telugu,english_meaning,status,approved,reviewer_notes
+L001,script.md,script.scenes[0].voiceover,మీ కోసం ఒక మంచి వార్త!,Good news for you!,needs native-speaker review,,
+L002,script.md,script.scenes[0].onscreen,మీ కోసం ఒక మంచి వార్త!,Good news for you!,needs native-speaker review,,
+L003,script.md,script.scenes[1].voiceover,వెన్నెల టిఫిన్స్ మీకు అందిస్తోంది:,Vennela Tiffins brings you:,needs native-speaker review,,
+L004,script.md,script.scenes[1].onscreen,వెన్నెల టిఫిన్స్,Vennela Tiffins,needs native-speaker review,,
+L005,script.md,script.scenes[2].voiceover,ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం,Free filter coffee with every breakfast plate this Sankranti week,needs native-speaker review,,
+L006,script.md,script.scenes[2].onscreen,ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం,Free filter coffee with every breakfast plate this Sankranti week,needs native-speaker review,,
+L007,script.md,script.scenes[3].voiceover,ఉదయం 6:30 నుండి తెరిచి ఉంటాం,Open from 6:30 AM,needs native-speaker review,,
+L008,script.md,script.scenes[3].onscreen,ఉదయం 6:30 నుండి తెరిచి ఉంటాం,Open from 6:30 AM,needs native-speaker review,,
+L009,script.md,script.scenes[4].voiceover,"ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు","Idli, dosa and pesarattu made fresh every morning",needs native-speaker review,,
+L010,script.md,script.scenes[4].onscreen,"ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు","Idli, dosa and pesarattu made fresh every morning",needs native-speaker review,,
+L011,script.md,script.scenes[5].voiceover,పార్శిల్ సౌకర్యం ఉంది,Parcel available,needs native-speaker review,,
+L012,script.md,script.scenes[5].onscreen,పార్శిల్ సౌకర్యం ఉంది,Parcel available,needs native-speaker review,,
+L013,script.md,script.scenes[6].voiceover,మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012,Visit us or call to order ahead. Phone: +91 90000 00012,needs native-speaker review,,
+L014,script.md,script.scenes[6].onscreen,కాల్ చేయండి: +91 90000 00012,Call: +91 90000 00012,needs native-speaker review,,
+L015,captions.md,captions.instagram,"మీ కోసం ఒక మంచి వార్త!
+వెన్నెల టిఫిన్స్: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం
+• ఉదయం 6:30 నుండి తెరిచి ఉంటాం
+• ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు
+• పార్శిల్ సౌకర్యం ఉంది
+మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి
+మరిన్ని వివరాలకు కాల్ చేయండి: +91 90000 00012","Good news for you!
+Vennela Tiffins: Free filter coffee with every breakfast plate this Sankranti week
+• Open from 6:30 AM
+• Idli, dosa and pesarattu made fresh every morning
+• Parcel available
+Visit us or call to order ahead
+For more details, call: +91 90000 00012",needs native-speaker review,,
+L016,captions.md,captions.facebook,"మీ కోసం ఒక మంచి వార్త!
+వెన్నెల టిఫిన్స్ మీకు అందిస్తోంది:
+ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం
+ఉదయం 6:30 నుండి తెరిచి ఉంటాం. ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు. పార్శిల్ సౌకర్యం ఉంది
+ఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు కోసం ప్రత్యేకం.
+మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి
+వెన్నెల టిఫిన్స్ లో మిమ్మల్ని కలవడానికి ఎదురుచూస్తున్నాం.
+మరిన్ని వివరాలకు కాల్ చేయండి: +91 90000 00012","Good news for you!
+Vennela Tiffins brings you:
+Free filter coffee with every breakfast plate this Sankranti week
+Open from 6:30 AM. Idli, dosa and pesarattu made fresh every morning. Parcel available
+Specially for Office-goers and families in the neighbourhood.
+Visit us or call to order ahead
+We look forward to seeing you at Vennela Tiffins.
+For more details, call: +91 90000 00012",needs native-speaker review,,
+L017,whatsapp.md,whatsapp[0],నమస్కారం! వెన్నెల టిఫిన్స్ నుండి: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం. వివరాలకు కాల్ చేయండి: +91 90000 00012,"Hello! From Vennela Tiffins: Free filter coffee with every breakfast plate this Sankranti week. For details, call: +91 90000 00012",needs native-speaker review,,
+L018,whatsapp.md,whatsapp[1],ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం — వెన్నెల టిఫిన్స్. మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012,Free filter coffee with every breakfast plate this Sankranti week — Vennela Tiffins. Visit us or call to order ahead. Phone: +91 90000 00012,needs native-speaker review,,
+L019,whatsapp.md,whatsapp[2],మీకు తెలుసా? ఉదయం 6:30 నుండి తెరిచి ఉంటాం. వెన్నెల టిఫిన్స్ | +91 90000 00012,Did you know? Open from 6:30 AM. Vennela Tiffins | +91 90000 00012,needs native-speaker review,,
+L020,whatsapp.md,whatsapp[3],"ఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు కోసం: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం. ఇప్పుడే సంప్రదించండి: +91 90000 00012",For Office-goers and families in the neighbourhood: Free filter coffee with every breakfast plate this Sankranti week. Get in touch now: +91 90000 00012,needs native-speaker review,,
+L021,whatsapp.md,whatsapp[4],వెన్నెల టిఫిన్స్: మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012,Vennela Tiffins: Visit us or call to order ahead. Phone: +91 90000 00012,needs native-speaker review,,
+L022,posters/*,poster.name,వెన్నెల టిఫిన్స్,Vennela Tiffins,needs native-speaker review,,
+L023,posters/*,poster.headline,ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం,Free filter coffee with every breakfast plate this Sankranti week,needs native-speaker review,,
+L024,posters/*,poster.facts[0],ఉదయం 6:30 నుండి తెరిచి ఉంటాం,Open from 6:30 AM,needs native-speaker review,,
+L025,posters/*,poster.facts[1],"ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు","Idli, dosa and pesarattu made fresh every morning",needs native-speaker review,,
+L026,posters/*,poster.facts[2],పార్శిల్ సౌకర్యం ఉంది,Parcel available,needs native-speaker review,,
+L027,posters/*,poster.cta,మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి,Visit us or call to order ahead,needs native-speaker review,,

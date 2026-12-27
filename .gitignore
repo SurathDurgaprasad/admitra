@@ -1,0 +1,16 @@
+node_modules/
+outputs/
+.env
+.env.*
+!.env.example
+*.log
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
+output/
+*.pyc
+.pytest_cache/
+test-results/
+playwright-report/
+.wrangler/

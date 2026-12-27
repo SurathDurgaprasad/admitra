@@ -1,0 +1,22 @@
+# Sample brief — invented business, invented phone number. Telugu text needs native-speaker review.
+business_name: Vennela Tiffins
+business_name_te: వెన్నెల టిఫిన్స్
+offer: Free filter coffee with every breakfast plate this Sankranti week
+offer_te: ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం
+audience: Office-goers and families in the neighbourhood
+audience_te: ఆఫీసుకు వెళ్లేవారు, చుట్టుపక్కల కుటుంబాలు
+tone: friendly
+length_seconds: 30
+call_to_action: Visit us or call to order ahead
+call_to_action_te: మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి
+phone: "+91 90000 00012"
+facts:
+  - en: Open from 6:30 AM
+    te: ఉదయం 6:30 నుండి తెరిచి ఉంటాం
+  - en: Idli, dosa and pesarattu made fresh every morning
+    te: ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు
+  - en: Parcel available
+    te: పార్శిల్ సౌకర్యం ఉంది
+hashtags:
+  - VennelaTiffins
+  - SankrantiBreakfast
