@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdMitra ad studio</title>
+<meta name="claude:search" content="AdMitra is a demo of a self-service ad studio for small Indian businesses. A shop owner types an offer and gets a Telugu ad concept, a video script with storyboard, a poster, social captions and WhatsApp status lines. It looks like a hand-painted shop signboard in turmeric yellow, red and peacock teal, with a sample pack for a fictional biryani restaurant and monthly plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;600;700;800&family=Hind+Guntur:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="mark" href="#studio">AdMitra <span lang="te">యాడ్ మిత్ర</span></a>
+    <nav class="scroll">
+      <a href="#studio">Studio</a>
+      <a href="#pack">Ad pack</a>
+      <a href="#plans">Plans</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="studio" class="hero">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1>Your shop's next ad, written in Telugu while your tea is still hot</h1>
+      <p class="lede">Describe this week's offer. AdMitra writes the idea, a 30 second video script with a storyboard, a poster, captions for Instagram and Facebook, and WhatsApp status lines.</p>
+
+      <form id="brief" class="brief" novalidate>
+        <div class="row two">
+          <label>Business name<input id="business" name="business" required maxlength="60" autocomplete="organization"></label>
+          <label>Name in Telugu <small>optional</small><input id="business_te" name="business_te" lang="te" maxlength="60"></label>
+        </div>
+        <div class="row three">
+          <label>Kind of business<select id="category" name="category"></select></label>
+          <label>Area<input id="area" name="area" maxlength="40"></label>
+          <label>City<input id="city" name="city" maxlength="40"></label>
+        </div>
+        <label>The offer<textarea id="offer" name="offer" rows="2" maxlength="160" required></textarea></label>
+        <div class="row four">
+          <label>Offer price (₹)<input id="price" name="price" inputmode="numeric" maxlength="12" required></label>
+          <label>Usual price (₹)<input id="mrp" name="mrp" inputmode="numeric" maxlength="12"></label>
+          <label class="span2">When<input id="when" name="when" maxlength="80"></label>
+        </div>
+        <label>WhatsApp or phone for orders<input id="contact" name="contact" maxlength="40" inputmode="tel"></label>
+        <fieldset><legend>Tone</legend><div class="chips" id="tones"></div></fieldset>
+        <fieldset><legend>Language</legend><div class="chips" id="languages"></div></fieldset>
+        <label>Anything else <small>optional</small><textarea id="notes" name="notes" rows="2" maxlength="300"></textarea></label>
+        <label id="code-row" hidden>Your access code <small>from your AdMitra plan</small><input id="access" type="password" autocomplete="off" spellcheck="false" maxlength="24"></label>
+        <p class="problems" id="problems" role="alert"></p>
+        <div class="actions">
+          <button type="submit" class="go" id="go">Write my ad</button>
+          <button type="button" class="ghost" id="sample">Load the biryani sample</button>
+        </div>
+        <p class="mode" id="mode">Demo mode: the biryani sample is fully written; other briefs get a template draft.</p>
+      </form>
+    </div>
+
+    <figure class="stage">
+      <div class="poster" id="poster" aria-live="polite"></div>
+      <figcaption id="poster-cap">Live poster preview. Sample restaurant and placeholder number.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="pack" class="pack">
+  <div class="wrap">
+    <div class="pack-head">
+      <h2 id="pack-title">Your ad pack</h2>
+      <label class="gloss-toggle"><input type="checkbox" id="gloss" checked> Show English meaning</label>
+    </div>
+    <div class="tabs scroll" role="tablist" id="tabs"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section id="plans" class="plans">
+  <div class="wrap">
+    <h2>One flat monthly price, no agency calls</h2>
+    <p class="lede">Each plan is a monthly quota. Unused posters don't carry over, and every video stays within its limit so costs stay predictable.</p>
+    <div class="plan-row" id="plan-row"></div>
+    <p class="fine">Proposed launch prices, inclusive of revisions within the quota. Payments open when the studio goes live.</p>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <h2>From offer to WhatsApp in three steps</h2>
+    <ol class="steps">
+      <li><b>Tell us the offer.</b> Name, price, timing and how customers order. Two minutes on a phone.</li>
+      <li><b>Check the Telugu.</b> Every line comes with its English meaning, so you can approve it or ask for a change.</li>
+      <li><b>Post it.</b> Download the poster, copy the captions, share the status. The video arrives in your plan's format.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>AdMitra demo. Kesari Kunda Biryani is a fictional restaurant made up for this sample, and 98XXX XXXXX is a placeholder number. All artwork is original.</p>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
