@@ -117,3 +117,9 @@ Date: **2026-12-27**, Windows 11, Node v24.15.0, playwright 1.62.1 (Chromium rev
 - The web form was checked at desktop width only; the mobile layout exists (single column below 640 px) but was not screenshot-tested. No automated accessibility audit was run.
 - `playwright` is pinned to 1.62.1 to match the Chromium already on this machine. With a newer playwright and a mismatched cached browser, `browser.close()` hung during development; the fallback launcher exists but is only exercised when the matching build is missing.
 - No audio or video is produced (ffmpeg is not used); the script is for a human voiceover and editor.
+
+## Run on Linux with packages installed (2026-12-29)
+
+Node 24.24, Python 3.13, on a cloud machine with each project's listed packages installed.
+
+`npm ci`, then `npm test`: 81 tests, 80 passed. The 1 failure is `test/pipeline.test.js` (poster and scene PNGs), which needs Playwright Chromium; browser downloads are blocked on that machine.
