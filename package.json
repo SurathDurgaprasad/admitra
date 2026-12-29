@@ -8,7 +8,8 @@
     "generate": "node src/cli.js generate",
     "serve": "node src/cli.js serve",
     "native-review": "node scripts/native-review.js",
-    "example": "node src/cli.js generate --brief examples/vennela-tiffins.yaml --out examples/vennela-tiffins"
+    "example": "node src/cli.js generate --brief examples/vennela-tiffins.yaml --out examples/vennela-tiffins",
+    "new-customer": "node scripts/new-customer.js"
   },
   "license": "UNLICENSED",
   "type": "module",

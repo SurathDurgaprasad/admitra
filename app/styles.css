@@ -1,0 +1,41 @@
+/* AdMitra studio: same signboard palette as the generated kits (src/render/html.js COLORS). */
+:root { --pasupu: #F2B705; --kumkum: #B3122E; --neem: #1F4D3A; --limewash: #F3F5EF; --ink: #1C2038; --clay: #E9DFC7; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', system-ui, sans-serif; color: var(--ink); background: var(--limewash); line-height: 1.5; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+a { color: var(--neem); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
+.signboard { background: var(--kumkum); color: var(--limewash); padding: 28px 0 22px; border-bottom: 8px solid var(--pasupu); }
+.signboard h1 { margin: 0; font-size: clamp(30px, 5vw, 46px); color: var(--pasupu); }
+.signboard p { max-width: 62ch; }
+.signboard a { color: var(--limewash); }
+h2 { margin: 36px 0 8px; }
+.hint, small { color: #454a63; }
+.field { margin: 0 0 18px; border: 0; padding: 0; }
+label, legend { font-weight: 700; display: block; }
+.pair, .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+input, textarea { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 3px; background: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip { font-weight: 400; border: 2px solid var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer; text-transform: capitalize; }
+.chip:has(input:checked) { background: var(--pasupu); }
+.chip input { width: auto; margin-right: 4px; }
+button { font: inherit; font-weight: 800; background: var(--neem); color: var(--limewash); border: 0; padding: 12px 28px; border-radius: 4px; cursor: pointer; min-height: 44px; }
+button[disabled] { opacity: 0.6; cursor: progress; }
+button.ghost { background: transparent; color: var(--neem); border: 2px solid var(--neem); }
+.problems { color: var(--kumkum); font-weight: 700; }
+.problems:empty { display: none; }
+.note { background: var(--pasupu); padding: 10px 14px; border-left: 6px solid var(--kumkum); }
+.warnings li { color: #6b3b00; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; border-top: 2px solid var(--clay); padding: 8px; }
+.line .te { margin: 0; font-size: 1.08em; }
+.line .en { margin: 0 0 10px; color: #454a63; font-size: 0.95em; }
+.lines .line { border-left: 4px solid var(--clay); padding-left: 10px; margin-bottom: 8px; }
+.tags { color: var(--neem); margin: 0 0 10px; }
+.plans { list-style: none; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.plan { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 16px; }
+.plan h3 { margin: 0; color: var(--kumkum); }
+.plan .price { font-size: 1.4em; font-weight: 800; margin: 4px 0; }
+.foot { padding: 32px 0; color: #454a63; }
+@media (max-width: 640px) { .pair, .row { grid-template-columns: 1fr; } }

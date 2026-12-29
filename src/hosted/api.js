@@ -9,7 +9,7 @@ import { normalizeBrief, BriefError } from '../brief.js';
 import { generateAd } from '../generate.js';
 import { FactGuardError } from '../factGuard.js';
 import { getProvider } from '../providers/index.js';
-import { planById, PLANS } from './plans.js';
+import { planById, PLANS } from '../../app/lib/plans.js';
 import { ALL, CODE_LENGTH, normalizeCode, periods, sha256Hex } from './access.js';
 
 export const BRIEF_BODY_MAX = 8192;

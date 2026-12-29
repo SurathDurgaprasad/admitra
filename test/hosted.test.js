@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHostedApi } from '../src/hosted/api.js';
 import { d1Usage, makeAccessCode, normalizeCode, periods, sha256Hex, customerInsertSql, ALL } from '../src/hosted/access.js';
-import { PLANS, planById } from '../src/hosted/plans.js';
+import { PLANS, planById } from '../app/lib/plans.js';
 import { AnthropicProvider } from '../src/providers/anthropic.js';
 import { openFakeD1 } from './fakes-d1.js';
 import { rawBrief } from './helpers.js';
@@ -178,4 +178,15 @@ test('a slow pack keeps the connection open with spaces, then sends valid JSON',
   const text = await res.text();
   assert.match(text, /^ +\{/);
   assert.equal(JSON.parse(text).limit, 60);
+});
+
+test('scripts/new-customer.js makes a code whose hash the API accepts', { skip: noSqlite }, async () => {
+  const { newCustomer } = await import('../scripts/new-customer.js');
+  const { code, sql } = await newCustomer("Lakshmi's Sweets", 'business');
+  const db = await openFakeD1();
+  db.raw.exec(sql);
+  const api = createHostedApi({ usage: d1Usage(db), now: () => NOW });
+  const res = await api(new Request('https://admitra.test/api/usage', { headers: { 'x-access-code': code } }));
+  assert.deepEqual(await res.json(), { name: "Lakshmi's Sweets", plan: 'Business', month: '2027-02', used: 0, limit: 30 });
+  await assert.rejects(newCustomer('X', 'gold'), /Usage/);
 });

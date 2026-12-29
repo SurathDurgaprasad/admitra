@@ -9,20 +9,11 @@ import { getProvider } from './providers/index.js';
 import { copyFonts } from './render/fonts.js';
 import { esc, PAGE_CSS, signboardHeader } from './render/html.js';
 import { FactGuardError } from './factGuard.js';
+import { formToRawBrief } from '../app/lib/brief-form.js';
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.json': 'application/json; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 
-export function formToRawBrief(form) {
-  const get = (k) => (form.get(k) || '').trim();
-  const facts = get('facts').split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
-    const [en, te] = l.split('|').map((x) => x.trim());
-    return te ? { en, te } : { en };
-  });
-  const raw = { tone: get('tone') || 'friendly', length_seconds: get('length_seconds'), phone: get('phone'), facts };
-  for (const k of ['business_name', 'business_name_te', 'offer', 'offer_te', 'audience', 'audience_te', 'call_to_action', 'call_to_action_te']) raw[k] = get(k);
-  raw.hashtags = get('hashtags').split(/[\s,]+/).filter(Boolean);
-  return raw;
-}
+export { formToRawBrief };
 
 function formPage({ values = {}, errors = [], canUseLlm = false } = {}) {
   const v = (k, d = '') => esc(values[k] ?? d);

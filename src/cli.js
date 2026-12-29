@@ -13,13 +13,15 @@ const HELP = `admitra: Telugu ad studio for small local businesses
 Usage:
   node src/cli.js generate --brief <brief.yaml|json> [--out <dir>] [--provider template|anthropic] [--no-render] [--strict] [--no-draft-tag]
   node src/cli.js validate --brief <file>
-  node src/cli.js serve [--port 3000] [--out outputs]
+  node src/cli.js serve [--port 3000] [--out outputs] [--host 127.0.0.1]
 
 Options:
   --provider    template (default, deterministic) or anthropic (needs ANTHROPIC_API_KEY)
   --no-render   skip Chromium; writes HTML/SVG only
   --strict      fail instead of falling back to the template engine when LLM copy breaks the fact guard
   --no-draft-tag  leave the "needs native review" tag off the posters (only after review)
+  --host        address for serve (default 127.0.0.1). The form has no login: use 0.0.0.0 only inside a
+                container whose port is published to localhost (see Dockerfile)
 `;
 
 function parse(argv) {
@@ -61,8 +63,9 @@ async function main(argv) {
     const { createStudioServer } = await import('./server.js');
     const port = Number(opts.port) || 3000;
     const server = createStudioServer({ outputRoot: path.resolve(typeof opts.out === 'string' ? opts.out : 'outputs') });
-    await new Promise((r) => server.listen(port, '127.0.0.1', r));
-    console.log(`Admitra studio on http://127.0.0.1:${port} (Ctrl+C to stop)`);
+    const host = typeof opts.host === 'string' ? opts.host : '127.0.0.1';
+    await new Promise((r) => server.listen(port, host, r));
+    console.log(`Admitra studio on http://${host}:${port} (Ctrl+C to stop)`);
     const stop = () => server.close(() => process.exit(0));
     process.on('SIGINT', stop);
     process.on('SIGTERM', stop);

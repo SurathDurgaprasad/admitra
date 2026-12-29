@@ -1,4 +1,5 @@
 // Monthly plans for the hosted studio (carried over from the cloud build; proposed launch prices).
+// Lives in app/lib so the studio page (app/app.js) and the Worker (src/hosted/api.js) share one list.
 // `generations` = ad packs a customer may write in a month, revisions included. The Worker enforces it.
 // `posters` and `videos` describe what the plan promises; video is made by hand for now.
 export const PLANS = [
