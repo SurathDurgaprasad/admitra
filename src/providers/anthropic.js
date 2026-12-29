@@ -69,6 +69,7 @@ export class AnthropicProvider {
       system: SYSTEM,
       messages: [{ role: 'user', content: buildPrompt(brief, plan) }],
     });
+    this.lastUsage = response.usage ?? null; // token counts, for cost tracking in the hosted studio
     if (response.stop_reason === 'refusal') throw new Error('Anthropic provider: the model refused this request');
     const text = (response.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
     return parseJsonText(text);
