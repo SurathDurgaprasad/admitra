@@ -1,10 +1,11 @@
-# Cloudflare Worker for the hosted AdMitra studio (worker/index.js + app/).
-# This repo never runs `wrangler login` or `wrangler deploy`; the owner does (see HOSTING-PLAN.md).
-# Wrangler is not a dependency: use `npx wrangler@4 ...`.
+# Optional free deployment on Cloudflare Workers (Free plan, no card, no database): the studio page in
+# app/ plus the API (worker/index.js). The recommended free setup is GitHub Pages + a Hugging Face Space
+# (see HOSTING.md); this file is for people who prefer Cloudflare.
+# Wrangler is not a dependency: use `npx wrangler@4 deploy` on your own machine.
 name = "admitra"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
-# brief.js imports node:fs/node:path (only the CLI reads files) and the Claude SDK expects Node APIs.
+# The Claude SDK expects Node APIs.
 compatibility_flags = ["nodejs_compat"]
 
 [assets]
@@ -12,20 +13,11 @@ directory = "./app"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
-[[d1_databases]]
-binding = "DB"
-database_name = "admitra"
-database_id = "00000000-0000-0000-0000-000000000000"   # replace with the id `npx wrangler@4 d1 create admitra` prints
-migrations_dir = "migrations"
-
 [vars]
-ADMITRA_MODEL = "claude-opus-5-5"   # used only when the ANTHROPIC_API_KEY secret is set
-DAILY_GENERATION_CAP = "200"        # site-wide ad packs per day, a guard against a surprise API bill
+ADMITRA_MODEL = "claude-opus-5-5"   # used when a visitor sends their own Claude key
+RATE_LIMIT_PER_HOUR = "30"          # ad packs per visitor address per hour (in memory, per isolate)
+# USE_SERVER_KEY = "1"              # only if you want YOUR key (secret ANTHROPIC_API_KEY) to pay for visitors
 
-# Writing with Claude is mostly waiting on the API, but parsing a long reply can pass the
-# Free plan's 10 ms CPU limit. Workers Paid ($5/month) allows more; uncomment there:
-# [limits]
-# cpu_ms = 30000
-
-# Secret (optional), set in the Cloudflare dashboard or with `npx wrangler@4 secret put ANTHROPIC_API_KEY`:
-#   ANTHROPIC_API_KEY   without it the template engine writes the copy
+# Writing with Claude is mostly waiting on the network, but parsing a long reply can pass the Free plan's
+# 10 ms CPU limit now and then. If that happens, the page shows an error and the visitor can try again;
+# the Hugging Face Space has no such limit.
