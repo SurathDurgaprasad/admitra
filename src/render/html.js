@@ -210,7 +210,7 @@ ${fontFaceCss(fontBase)}
 }
 
 // The toran as a CSS background, for page headers (same drawing as toranPattern).
-const TORAN_URI = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='34'>${toranPattern('t').replace(/<\/?pattern[^>]*>/g, '').replace(/"/g, "'")}</svg>`)}")`;
+const TORAN_URI = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='34'>${toranPattern('t').replace(/<\/?pattern[^>]*>/g, '').replace(/\n\s*/g, '').replace(/"/g, "'")}</svg>`)}")`;
 
 export const PAGE_CSS = (fontBase) => `
 ${fontFaceCss(fontBase)}
