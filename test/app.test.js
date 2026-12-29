@@ -89,7 +89,7 @@ test('the key goes only in the X-Anthropic-Key header, and API paths work under 
   assert.deepEqual(aiHeaders(''), { 'content-type': 'application/json' });
   assert.deepEqual(aiHeaders(KEY), { 'content-type': 'application/json', 'x-anthropic-key': KEY });
   assert.equal(apiUrl('', 'api/generate'), 'api/generate');
-  assert.equal(apiUrl('https://someone-admitra.hf.space/', 'api/health'), 'https://someone-admitra.hf.space/api/health');
+  assert.equal(apiUrl('https://admitra.onrender.com/', 'api/health'), 'https://admitra.onrender.com/api/health');
   assert.equal(looksLikeKey(KEY), true);
   assert.equal(looksLikeKey('sk-ant with space'), false);
   assert.equal(looksLikeKey('short'), false);
@@ -127,7 +127,7 @@ test('the Pages build has the page, the browser engine (with no Node imports) an
   const { normalizeBrief: norm } = await import(pathToFileURL(path.join(out, 'engine', 'brief-core.js')).href);
   const ad = await generateAd(norm(rawBrief()));
   assert.equal(ad.meta.provider, 'template');
-  buildPages(out, { apiBase: 'https://someone-admitra.hf.space/' });
-  assert.match(fs.readFileSync(path.join(out, 'config.js'), 'utf8'), /apiBase: "https:\/\/someone-admitra\.hf\.space"/);
+  buildPages(out, { apiBase: 'https://admitra.onrender.com/' });
+  assert.match(fs.readFileSync(path.join(out, 'config.js'), 'utf8'), /apiBase: "https:\/\/admitra\.onrender\.com"/);
   assert.throws(() => buildPages(out, { apiBase: 'javascript:alert(1)' }), /https/);
 });

@@ -1,6 +1,6 @@
 # Publishes the studio page to GitHub Pages: app/ plus the browser template engine (engine/).
 # No npm install: scripts/build-pages.js is plain Node. Set the repository variable ADMITRA_API_BASE
-# (for example https://your-name-admitra.hf.space) to let visitors with a Claude key use that API.
+# (for example https://admitra.onrender.com, the Render web service) to let visitors with a Claude key use that API.
 name: Deploy studio to GitHub Pages
 
 on:

@@ -155,16 +155,45 @@ No paid plan and no card are needed. Details and checks are in [HOSTING.md](HOST
   `app/` and the browser engine (`engine/`) into `_site/`, and deploys it on every push to `main` (and by hand).
   It skips the deploy while the repository is private. Turn on Pages with "Source: GitHub Actions" in the
   repository settings. Asset paths are relative, so it works under `/admitra/`.
-- **API on a Hugging Face Space** (Docker, free CPU basic). The `Dockerfile` runs `node src/cli.js studio` on
-  port 7860 as a non-root user, with no secrets. Create a Docker Space, add the secret `HF_TOKEN` and the
-  variable `HF_SPACE` (for example `your-name/admitra`) to this repository, and run the
-  "Deploy API to Hugging Face Space" workflow. The Space serves the studio page too.
-- **Connect the two:** set the repository variable `ADMITRA_API_BASE` to the Space address
-  (`https://your-name-admitra.hf.space`) and re-run the Pages workflow; it writes `apiBase` into `config.js`.
+- **API on a free Render web service** (Docker). `render.yaml` builds the `Dockerfile`, which runs
+  `node src/cli.js studio` on Render's `$PORT` as a non-root user, with no secrets. See
+  [Deploy the backend free on Render](#deploy-the-backend-free-on-render). Render serves the studio page too.
+- **Connect the two:** set the repository variable `ADMITRA_API_BASE` to the Render address
+  (`https://admitra.onrender.com`) and re-run the Pages workflow; it writes `apiBase` into `config.js`.
   The API allows calls from `https://surathdurgaprasad.github.io` and localhost; add other origins with
   `ALLOWED_ORIGINS`.
 - **Optional: Cloudflare Workers** (free plan, no database): `npx wrangler@4 deploy` serves `app/` and the
   API from `worker/index.js`.
+
+## Deploy the backend free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/SurathDurgaprasad/admitra)
+
+1. Sign up at render.com with your GitHub account. No card is needed.
+2. Press the button above, or in the Render dashboard choose **New > Blueprint**.
+3. Pick this repository (`SurathDurgaprasad/admitra`). Render reads `render.yaml`: one free Docker web
+   service named `admitra`, health check `/api/health`, `USE_SERVER_KEY=0`, no secrets.
+4. Press **Apply**. The first build takes a few minutes; then
+   `https://admitra.onrender.com/api/health` (your address may differ; Render shows it) answers
+   `{"ok":true,"byok":true,"mode":"template","model":"claude-opus-5-5"}`.
+5. Point the GitHub Pages front end at it: in this repository, Settings > Secrets and variables > Actions >
+   Variables, set `ADMITRA_API_BASE` to that address, then re-run "Deploy studio to GitHub Pages" from the
+   Actions tab.
+
+Every push to `main` redeploys the service. Do not add `ANTHROPIC_API_KEY` on Render unless you want to pay
+for visitors without a key, and even then it is used only with `USE_SERVER_KEY=1`.
+
+Render's free plan, in plain words:
+
+- **No card needed**, 512 MB memory and 0.1 CPU.
+- **750 free hours a month** per Render workspace, shared by all your free services. A sleeping
+  service uses none, so one demo fits easily.
+- **It sleeps after 15 minutes without visitors** and takes about a minute to wake up on the next visit.
+- **No disk that lasts**: files are lost on every restart, redeploy or sleep. AdMitra's studio writes no
+  files, and the rate-limit counter simply starts again.
+- **If the free hours run out**, Render pauses (suspends) free services until next month instead of
+  charging, as long as no payment method is on the account. **Don't add a payment method if you want it
+  to stay free.**
 
 ## Environment variables
 
@@ -179,7 +208,7 @@ All optional; see [.env.example](.env.example). Secrets are read from the enviro
 | `ADMITRA_CHROMIUM_PATH` | CLI | Chrome/Chromium executable to use if Playwright's own build is missing. |
 | `RATE_LIMIT_PER_HOUR` | Hosted studio | Ad packs per visitor address per hour, in memory (default 30). |
 | `ALLOWED_ORIGINS` | Hosted studio | Extra browser origins allowed to call the API, comma separated. |
-| `PORT` | Hosted studio | Port for `node src/cli.js studio` (default 7860). |
+| `PORT` | Hosted studio | Port for `node src/cli.js studio` (default 7860; Render sets it, usually 10000). |
 
 ## Hosted API
 
@@ -220,7 +249,7 @@ brief.yaml/json or the studio form
   app/                studio page; config.js (apiBase); app/lib holds code shared with src/ and the key store
   scripts/build-pages.js     builds the GitHub Pages site (_site/)
   scripts/native-review.js   builds NATIVE_REVIEW.md by scanning the project for Telugu
-  hf-space/README.md         Hugging Face Space card, copied over README.md when deploying
+  render.yaml                Render Blueprint: the free Docker web service for the hosted studio
 ```
 
 Provider interface: `{ name, generateCopy(brief, plan) -> { scenes[{visual, voiceover{te,en}, onscreen{te,en}}], captions{instagram, facebook}, whatsapp[{te,en}] } }`. Timings, hashtags, poster copy and review flags are never taken from a provider.

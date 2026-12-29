@@ -1,5 +1,5 @@
 // Hosted studio API: free for everyone, no accounts. Runs on Node (src/hosted/node-server.js, used by
-// the Docker image and the Hugging Face Space) and on Cloudflare Workers (worker/index.js).
+// the Docker image and the Render web service) and on Cloudflare Workers (worker/index.js).
 //   GET  /api/health    -> { ok, byok, mode, model }   what runs when no key is sent; no secrets
 //   POST /api/generate  -> { ad, usedKey }   one ad (same ad.json shape as the CLI)
 //

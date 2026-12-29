@@ -40,7 +40,7 @@ export function createRateLimiter({ limit = DEFAULT_LIMIT, windowMs = DEFAULT_WI
   };
 }
 
-/** The client address as the platform reports it (Cloudflare, Hugging Face / proxies), else "local". */
+/** The client address as the platform reports it (Cloudflare, Render / proxies), else "local". */
 export function clientId(request) {
   const h = request.headers;
   const cf = h.get('cf-connecting-ip');

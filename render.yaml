@@ -1,0 +1,23 @@
+# Render Blueprint: the AdMitra studio page and API (/api/*) as one free Docker web service.
+# Free plan: no card, 512 MB RAM, 0.1 CPU, sleeps after 15 minutes without traffic, no persistent disk.
+# No secrets here: visitors bring their own Claude key, sent per request in X-Anthropic-Key.
+# Spec: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: admitra
+    runtime: docker
+    plan: free
+    region: singapore
+    # The light image (node:22-slim, no Chromium). Dockerfile.kit (Playwright + Chromium) is for your own computer.
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      # Never let visitors without a key spend a server key (and none is set here).
+      - key: USE_SERVER_KEY
+        value: "0"
+      - key: ADMITRA_MODEL
+        value: claude-opus-5-5
+      - key: RATE_LIMIT_PER_HOUR
+        value: "30"
