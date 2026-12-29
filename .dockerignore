@@ -1,0 +1,11 @@
+node_modules
+outputs
+output
+_site
+.git
+.github
+.env
+.env.*
+.wrangler
+test-results
+playwright-report
