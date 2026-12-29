@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// admitra command line: generate | validate | serve
+// admitra command line: generate | validate | serve | studio
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadBrief, BriefError } from './brief.js';
@@ -14,6 +14,7 @@ Usage:
   node src/cli.js generate --brief <brief.yaml|json> [--out <dir>] [--provider template|anthropic] [--no-render] [--strict] [--no-draft-tag]
   node src/cli.js validate --brief <file>
   node src/cli.js serve [--port 3000] [--out outputs] [--host 127.0.0.1]
+  node src/cli.js studio [--port 7860] [--host 127.0.0.1]
 
 Options:
   --provider    template (default, deterministic) or anthropic (needs ANTHROPIC_API_KEY)
@@ -21,7 +22,12 @@ Options:
   --strict      fail instead of falling back to the template engine when LLM copy breaks the fact guard
   --no-draft-tag  leave the "needs native review" tag off the posters (only after review)
   --host        address for serve (default 127.0.0.1). The form has no login: use 0.0.0.0 only inside a
-                container whose port is published to localhost (see Dockerfile)
+                container whose port is published to localhost (see Dockerfile.kit)
+
+Commands:
+  serve         local web form that writes the full kit (PNG posters included) to --out
+  studio        the hosted studio page and API (app/ + /api/*), as on the Hugging Face Space.
+                Visitors bring their own Claude key; nothing is written to disk. Port defaults to $PORT or 7860
 `;
 
 function parse(argv) {
@@ -66,6 +72,18 @@ async function main(argv) {
     const host = typeof opts.host === 'string' ? opts.host : '127.0.0.1';
     await new Promise((r) => server.listen(port, host, r));
     console.log(`Admitra studio on http://${host}:${port} (Ctrl+C to stop)`);
+    const stop = () => server.close(() => process.exit(0));
+    process.on('SIGINT', stop);
+    process.on('SIGTERM', stop);
+    return null;
+  }
+  if (opts._ === 'studio') {
+    const { createHostedServer } = await import('./hosted/node-server.js');
+    const port = Number(opts.port) || Number(process.env.PORT) || 7860;
+    const host = typeof opts.host === 'string' ? opts.host : '127.0.0.1';
+    const server = createHostedServer();
+    await new Promise((r) => server.listen(port, host, r));
+    console.log(`AdMitra hosted studio on http://${host === '0.0.0.0' ? 'localhost' : host}:${port} (Ctrl+C to stop)`);
     const stop = () => server.close(() => process.exit(0));
     process.on('SIGINT', stop);
     process.on('SIGTERM', stop);
