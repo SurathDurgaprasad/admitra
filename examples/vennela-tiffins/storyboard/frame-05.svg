@@ -11,20 +11,21 @@
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-.te { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 32px; fill: #1C2038; }
-.en { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 14px; fill: #1C2038; opacity: 0.85; }
-.meta { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 700; font-size: 15px; fill: #1C2038; }
-.tag { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 12px; fill: #1C2038; }
+.te { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 32px; fill: #20160F; }
+.en { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 14px; fill: #20160F; opacity: 0.85; }
+.meta { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 700; font-size: 15px; fill: #20160F; }
+.tag { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-size: 12px; fill: #20160F; }
 </style>
-<defs><pattern id="mg" width="30" height="30" patternUnits="userSpaceOnUse">
-  <path d="M15 5.3999999999999995 Q20.4 9.600000000000001 24.6 15 Q20.4 20.4 15 24.6 Q9.600000000000001 20.4 5.3999999999999995 15 Q9.600000000000001 9.600000000000001 15 5.3999999999999995 Z" fill="none" stroke="#B3122E" stroke-width="1.6" stroke-linejoin="round"/>
-  <circle cx="15" cy="15" r="2.08" fill="#1C2038"/>
-  <circle cx="0" cy="0" r="1.6" fill="#1C2038"/><circle cx="30" cy="0" r="1.6" fill="#1C2038"/>
-  <circle cx="0" cy="30" r="1.6" fill="#1C2038"/><circle cx="30" cy="30" r="1.6" fill="#1C2038"/>
+<defs><pattern id="tr" width="56" height="34" patternUnits="userSpaceOnUse" patternTransform="scale(1.8823529411764706)">
+  <path d="M0 3Q28 10 56 3" stroke="#20160F" stroke-width="2" fill="none"/>
+  <path d="M14 6Q5 17 14 30Q23 17 14 6Z" fill="#2E7D4F" stroke="#20160F" stroke-width="1.5"/>
+  <path d="M14 9V27" stroke="#FFF4D6" stroke-width="1.2"/>
+  <circle cx="42" cy="14" r="7" fill="#E8740C" stroke="#20160F" stroke-width="1.5"/>
+  <circle cx="42" cy="14" r="2.6" fill="#B5172F"/>
 </pattern></defs>
-<rect width="360" height="640" fill="#F3F5EF"/>
-<rect width="360" height="96" fill="url(#mg)" opacity="0.9"/>
-<rect x="20" y="112" width="320" height="2" fill="#B3122E"/>
+<rect width="360" height="640" fill="#FFF4D6"/>
+<rect width="360" height="72" fill="url(#tr)"/>
+<rect x="20" y="112" width="320" height="2" fill="#B5172F"/>
 <text x="28" y="146" class="meta">Scene 5 of 7: fact</text>
 <text x="332" y="146" class="meta" text-anchor="end">4.5s</text>
   <text x="28" y="245" class="te">ప్రతి ఉదయం</text>
@@ -32,6 +33,6 @@
   <text x="28" y="332" class="te">దోశ, పెసరట్టు</text>
   <text x="28" y="381" class="en">Idli, dosa and pesarattu made</text>
   <text x="28" y="401" class="en">fresh every morning</text>
-<rect x="20" y="582" width="320" height="2" fill="#B3122E"/>
+<rect x="20" y="582" width="320" height="2" fill="#B5172F"/>
 <text x="28" y="610" class="tag">17s to 21.5s. Telugu needs native review.</text>
 </svg>

@@ -9,6 +9,25 @@ npm test            # node --test --test-concurrency=1 "test/*.test.js"  (13 fil
 
 Runs on Node's built-in test runner; no extra test framework. The render test (`test/pipeline.test.js`) starts headless Chromium through Playwright and takes about 3 seconds. The suite makes **no network calls**: the Anthropic provider is tested with a fake client object passed in as `client`, the web-form tests bind to `127.0.0.1` on a random port and close the server afterwards, and the CLI tests run with `ANTHROPIC_API_KEY` cleared.
 
+## Run on 2026-12-29 (UI redesign, branch ui-redesign)
+
+Same machine setup as the run below: Linux, Node v22.24.0, no `node_modules`, the same two local stand-ins
+(`js-yaml` via PyYAML, `@fontsource/*` from the committed woff2 files), no Chromium.
+
+```
+node --test --test-concurrency=1 test/*.test.js   (with the stand-ins above)
+ℹ tests 81
+ℹ pass 80
+ℹ fail 1
+```
+
+Same result as before the redesign: the one failure is the real Chromium render in `pipeline.test.js`.
+`node --check` passes on every changed script. The studio page script (`app/app.js`) was also run once
+against a stand-in DOM and a fake `/api/generate` backed by the real engine: empty-form messages, a refused
+access code, a written ad (7 scenes, 7 poster lines, 2 captions, 5 WhatsApp lines), tab switching, Copy and
+Download all ran without errors. Nothing was looked at in a real browser; the restyled posters and frames
+were not rendered to PNG, so the committed sample PNGs still show the earlier design.
+
 ## Run on 2026-12-29 (after merging the cloud build's hosted studio)
 
 Linux, Node v22.24.0, **no `node_modules`** (installs were not allowed in that session). To run the suite

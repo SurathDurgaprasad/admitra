@@ -6,7 +6,7 @@ import { normalizeBrief, BriefError, TONES, MIN_LENGTH, MAX_LENGTH } from './bri
 import { generateAd } from './generate.js';
 import { writeOutputs } from './pipeline.js';
 import { getProvider } from './providers/index.js';
-import { copyFonts } from './render/fonts.js';
+import { copyFonts, FONT_STACK } from './render/fonts.js';
 import { esc, PAGE_CSS, signboardHeader } from './render/html.js';
 import { FactGuardError } from './factGuard.js';
 import { formToRawBrief } from '../app/lib/brief-form.js';
@@ -30,23 +30,24 @@ function formPage({ values = {}, errors = [], canUseLlm = false } = {}) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admitra: Telugu ad studio</title>
 <style>${PAGE_CSS('/fonts')}
-form { max-width: 860px; }
+form { max-width: 900px; background: #fffdf6; border: 3px solid var(--ink); border-radius: 16px; padding: clamp(16px, 3vw, 28px); box-shadow: 8px 8px 0 var(--ink); }
 .field { margin: 0 0 22px; }
 label { font-weight: 700; display: block; }
-.hint { margin: 2px 0 6px; font-size: 14px; color: #454a63; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-input, textarea, select { font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 3px; background: #fff; }
-input[lang="te"] { font-size: 1.08em; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hint { margin: 2px 0 6px; font-size: 14px; color: var(--soft); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+input, textarea, select { font: inherit; font-size: 16px; color: var(--ink); width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid #8a7660; border-radius: 10px; background: #fff; }
+input:focus, textarea:focus { border-color: var(--ink); }
+input[lang="te"], textarea[lang="te"] { font-size: 17px; line-height: 1.7; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 6px 0 0; }
-.chip { font-weight: 400; border: 2px solid var(--ink); padding: 6px 14px; border-radius: 999px; cursor: pointer; text-transform: capitalize; }
-.chip:has(input:checked) { background: var(--pasupu); }
-.chip input { width: auto; margin-right: 4px; }
-.check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
-.check input { width: 20px; height: 20px; }
-button { font: inherit; font-weight: 800; font-family: 'Anek Telugu', sans-serif; font-size: 22px; background: var(--neem); color: var(--limewash); border: 0; padding: 12px 28px; border-radius: 4px; cursor: pointer; }
-.errors { background: #fbe3e6; border-left: 6px solid var(--kumkum); padding: 10px 16px; max-width: 75ch; }
-@media (max-width: 640px) { .pair, .row { grid-template-columns: 1fr; } }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; border: 2px solid var(--ink); padding: 8px 16px; border-radius: 999px; cursor: pointer; text-transform: capitalize; background: #fff; }
+.chip:has(input:checked) { background: var(--ink); color: var(--pasupu); }
+.chip input { width: 18px; height: 18px; min-height: 0; margin: 0; accent-color: var(--pasupu); }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 400; min-height: 44px; }
+.check input { width: 22px; height: 22px; min-height: 0; accent-color: var(--peacock); }
+button { font-family: ${FONT_STACK.display}; font-size: 21px; font-weight: 800; padding: 12px 28px; }
+.errors { background: #fff0f2; border: 2px solid var(--kumkum); border-radius: 12px; color: #7d0f20; padding: 12px 18px; margin-bottom: 22px; max-width: 75ch; }
+@media (max-width: 640px) { .pair, .row { grid-template-columns: minmax(0, 1fr); } form { box-shadow: 5px 5px 0 var(--ink); } }
 </style></head>
 <body>
 ${signboardHeader('Admitra', 'Write a brief for a local shop and get a Telugu ad script, storyboard, posters, captions and WhatsApp lines. Only what you write here goes into the ad.')}
@@ -67,7 +68,7 @@ ${errors.length ? `<div class="errors" role="alert"><strong>Fix these and try ag
   <div class="field"><label for="hashtags">Hashtags (optional)</label><input id="hashtags" name="hashtags" value="${v('hashtags')}" placeholder="VennelaTiffins SankrantiBreakfast"></div>
   <div class="field"><label class="check"><input type="checkbox" name="render" value="1"${values.render === '0' ? '' : ' checked'}> Render PNG posters and storyboard frames (about 10 seconds)</label></div>
   ${canUseLlm ? `<div class="field"><label class="check"><input type="checkbox" name="llm" value="1"${values.llm === '1' ? ' checked' : ''}> Draft copy with Claude (ANTHROPIC_API_KEY is set; output still goes through the fact guard)</label></div>` : ''}
-  <button type="submit">Generate ad</button>
+  <button type="submit">Write my ad</button>
 </form>
 </main></body></html>`;
 }
@@ -75,7 +76,7 @@ ${errors.length ? `<div class="errors" role="alert"><strong>Fix these and try ag
 function resultPage(ad, slug, res) {
   const base = `/outputs/${slug}`;
   const links = [['index.html', 'Ad kit overview'], ['review/review.html', 'Review checklist'], ['storyboard/storyboard.html', 'Storyboard'], ['script.md', 'Script'], ['captions.md', 'Captions'], ['whatsapp.md', 'WhatsApp lines']];
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generated: ${esc(ad.meta.businessName)}</title><style>${PAGE_CSS('/fonts')} li { margin: 6px 0; }</style></head><body>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generated: ${esc(ad.meta.businessName)}</title><style>${PAGE_CSS('/fonts')} main ul { padding-left: 20px; } li { margin: 8px 0; font-size: 17px; }</style></head><body>
 ${signboardHeader(`Generated: ${esc(ad.meta.businessName)}`, `${ad.script.scenes.length} scenes, ${ad.script.totalSec}s, ${res.reviewItems} Telugu lines to review.`)}
 <main><p class="note">Nothing is published. Review every Telugu line with a native speaker before using the ad.</p>
 <ul>${links.map(([f, l]) => `<li><a href="${base}/${f}">${l}</a></li>`).join('')}</ul>

@@ -1,10 +1,14 @@
 // HTML/SVG builders for posters, storyboard frames, the storyboard page and the output index.
-// Visual language: hand-painted Telugu shop signboards. Turmeric boards, kumkum borders,
-// neem-green phone plates, and a muggu (kolam) dot-lattice as the one decorative element.
+// Visual language: a hand-painted Telugu shop signboard under a mango-leaf toran, the same identity
+// as the hosted studio (app/). Haldi (turmeric) boards with soot lettering, a soot name band hung with
+// the toran, kumkum ribbons, and a peacock-teal phone plate. The muggu (kolam) lattice stays as a
+// quiet texture on the landscape side panel.
 import { FONT_STACK, fontFaceCss } from './fonts.js';
 import { PHRASES } from '../templates/phrases.js';
 
-export const COLORS = { pasupu: '#F2B705', kumkum: '#B3122E', neem: '#1F4D3A', limewash: '#F3F5EF', ink: '#1C2038', clay: '#E9DFC7' };
+// Names kept from the first palette so older callers still work: pasupu = haldi board, limewash = rice
+// paper, ink = soot lettering. peacock is the phone plate, leaf and marigold colour the toran.
+export const COLORS = { pasupu: '#F4B400', kumkum: '#B5172F', neem: '#2E7D4F', peacock: '#0D5C63', limewash: '#FFF4D6', ink: '#20160F', clay: '#F1E3C2', marigold: '#E8740C' };
 
 export const POSTER_SIZES = [
   { id: 'square', width: 1080, height: 1080, use: 'Instagram / Facebook feed' },
@@ -28,6 +32,20 @@ export function mugguPattern(id, { stroke, dot, size = 44, width = 2.4 }) {
   <circle cx="0" cy="${size}" r="${width}" fill="${dot}"/><circle cx="${size}" cy="${size}" r="${width}" fill="${dot}"/>
 </pattern>`;
 }
+
+/** Toran: mango leaves and marigolds hung on a string, repeated across a band. Drawn at 56 x 34 and scaled. */
+export function toranPattern(id, { scale = 1, string = COLORS.ink, edge = COLORS.ink } = {}) {
+  const c = COLORS;
+  return `<pattern id="${id}" width="56" height="34" patternUnits="userSpaceOnUse" patternTransform="scale(${scale})">
+  <path d="M0 3Q28 10 56 3" stroke="${string}" stroke-width="2" fill="none"/>
+  <path d="M14 6Q5 17 14 30Q23 17 14 6Z" fill="${c.neem}" stroke="${edge}" stroke-width="1.5"/>
+  <path d="M14 9V27" stroke="${c.limewash}" stroke-width="1.2"/>
+  <circle cx="42" cy="14" r="7" fill="${c.marigold}" stroke="${edge}" stroke-width="1.5"/>
+  <circle cx="42" cy="14" r="2.6" fill="${c.kumkum}"/>
+</pattern>`;
+}
+
+const toranBand = (id, height, opts) => `<svg class="toran" aria-hidden="true" width="100%" height="${height}" preserveAspectRatio="none"><defs>${toranPattern(id, { scale: height / 34, ...opts })}</defs><rect width="100%" height="${height}" fill="url(#${id})"/></svg>`;
 
 const mugguBand = (id, opts) => `<svg class="muggu" aria-hidden="true" preserveAspectRatio="none"><defs>${mugguPattern(id, opts)}</defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`;
 
@@ -78,8 +96,9 @@ body { font-family: ${FONT_STACK.body}; color: ${c.ink}; background: ${c.pasupu}
 .board { position: relative; width: ${size.width}px; height: ${size.height}px; display: grid; ${landscape
     ? `grid-template-columns: 420px 1fr; grid-template-rows: 1fr;`
     : `grid-template-rows: ${t.band}px auto 1fr auto auto auto auto; row-gap: ${Math.round(t.pad * 0.3)}px; padding: 0 ${t.pad}px ${t.pad}px;`}
-  border: ${landscape ? 0 : Math.round(t.pad * 0.22)}px solid ${c.kumkum}; }
-.band { position: relative; margin: 0 -${t.pad}px; background: ${c.kumkum}; }
+  border: ${landscape ? 0 : Math.round(t.pad * 0.22)}px solid ${c.ink}; }
+.band { position: relative; margin: 0 -${t.pad}px; background: ${c.ink}; overflow: hidden; }
+.band .toran { position: absolute; left: 0; top: 0; display: block; }
 .muggu { position: absolute; inset: 0; width: 100%; height: 100%; }
 .shop { padding-top: ${Math.round(t.pad * 0.4)}px; }
 .shop-te { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: ${t.shopTe}px; line-height: 1.15; color: ${c.kumkum}; }
@@ -89,23 +108,24 @@ body { font-family: ${FONT_STACK.body}; color: ${c.ink}; background: ${c.pasupu}
 .offer-en { font-size: ${t.offerEn}px; line-height: 1.35; max-width: 34em; }
 .facts { list-style: none; display: grid; gap: ${Math.round(t.fact * 0.35)}px; }
 .facts li { font-size: ${t.fact}px; line-height: 1.3; font-weight: 700; padding-left: ${Math.round(t.fact * 1.1)}px; position: relative; }
-.facts li::before { content: ''; position: absolute; left: 0; top: 0.42em; width: ${Math.round(t.fact * 0.42)}px; height: ${Math.round(t.fact * 0.42)}px; background: ${c.kumkum}; transform: rotate(45deg); }
-.cta { font-family: ${FONT_STACK.display}; font-weight: 600; font-size: ${t.cta}px; line-height: 1.3; }
-.plate { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; background: ${c.neem}; color: ${c.limewash}; padding: ${Math.round(t.phone * 0.28)}px ${Math.round(t.phone * 0.45)}px; border-radius: 6px; box-shadow: inset 0 0 0 4px ${c.neem}, inset 0 0 0 7px ${c.pasupu}; }
+.facts li::before { content: ''; position: absolute; left: 0; top: 0.4em; width: ${Math.round(t.fact * 0.46)}px; height: ${Math.round(t.fact * 0.46)}px; background: ${c.kumkum}; border-radius: 50%; }
+.cta { justify-self: start; max-width: 100%; font-family: ${FONT_STACK.display}; font-weight: 600; font-size: ${t.cta}px; line-height: 1.3; background: ${c.kumkum}; color: #fff; padding: ${Math.round(t.cta * 0.12)}px ${Math.round(t.cta * 1.1)}px ${Math.round(t.cta * 0.08)}px ${Math.round(t.cta * 0.4)}px; clip-path: polygon(0 0, 100% 0, calc(100% - ${Math.round(t.cta * 0.5)}px) 50%, 100% 100%, 0 100%); }
+.plate { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; background: ${c.peacock}; color: ${c.limewash}; padding: ${Math.round(t.phone * 0.28)}px ${Math.round(t.phone * 0.45)}px; border-radius: 6px; box-shadow: inset 0 0 0 4px ${c.peacock}, inset 0 0 0 7px ${c.pasupu}; }
 .plate .call { font-family: ${FONT_STACK.display}; font-weight: 600; font-size: ${t.call}px; }
 .plate .phone { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: ${t.phone}px; letter-spacing: 0.01em; white-space: nowrap; }
 .draft { position: absolute; right: ${landscape ? 16 : t.pad}px; ${landscape ? 'bottom: 10px' : `top: ${Math.round(t.band * 0.5) - 16}px`}; font-size: ${landscape ? 13 : 18}px; font-weight: 700; background: ${c.limewash}; color: ${c.ink}; padding: 5px 12px; border-radius: 3px; }
 .story .plate { flex-direction: column; align-items: flex-start; gap: 4px; }
-.side { position: relative; background: ${c.neem}; color: ${c.pasupu}; display: flex; flex-direction: column; justify-content: flex-end; padding: ${t.pad}px; }
-.side .muggu { opacity: 0.55; }
+.side { position: relative; background: ${c.ink}; color: ${c.pasupu}; display: flex; flex-direction: column; justify-content: flex-end; padding: ${t.pad}px; }
+.side .muggu { opacity: 0.3; }
+.side .toran { position: absolute; left: 0; top: 0; display: block; }
 .side .shop-te, .side .shop-en { position: relative; color: ${c.pasupu}; }
 .side .shop-en { color: ${c.limewash}; }
-.main { display: grid; grid-template-rows: 1fr auto auto auto; row-gap: 14px; padding: ${t.pad}px; border: 14px solid ${c.kumkum}; border-left: 0; }
+.main { display: grid; grid-template-rows: 1fr auto auto auto; row-gap: 14px; padding: ${t.pad}px; border: 14px solid ${c.ink}; border-left: 0; }
 </style>
 </head>
 <body class="poster ${size.id}">
 <div class="board">
-${landscape ? `<aside class="side">${mugguBand('m', { stroke: c.pasupu, dot: c.limewash, size: 52, width: 2.6 })}
+${landscape ? `<aside class="side">${mugguBand('m', { stroke: c.pasupu, dot: c.limewash, size: 52, width: 2.6 })}${toranBand('t', 64, { string: c.limewash })}
   <p class="shop-te" lang="te">${esc(p.name.te)}</p>${p.name.en !== p.name.te ? `<p class="shop-en" lang="en">${esc(p.name.en)}</p>` : ""}</aside>
 <section class="main">
   <div class="offer" data-fit="headline" data-max="${t.headMax}" data-min="${t.headMin}"><h1 lang="te">${esc(p.headline.te)}</h1></div>
@@ -113,7 +133,7 @@ ${landscape ? `<aside class="side">${mugguBand('m', { stroke: c.pasupu, dot: c.l
   <p class="cta" lang="te">${esc(p.cta.te)}</p>
   <div class="plate"><span class="call" lang="te">${esc(p.callLabel.te)}</span><span class="phone">${esc(p.phone)}</span></div>
 </section>`
-    : `<div class="band">${mugguBand('m', { stroke: c.limewash, dot: c.pasupu, size: Math.round(t.band * 0.5), width: 2.4 })}</div>
+    : `<div class="band">${toranBand('t', Math.round(t.band * 0.62), { string: c.limewash })}</div>
 <header class="shop"><p class="shop-te" lang="te">${esc(p.name.te)}</p>${p.name.en !== p.name.te ? `<p class="shop-en" lang="en">${esc(p.name.en)}</p>` : ""}</header>
 <div class="offer" data-fit="headline" data-max="${t.headMax}" data-min="${t.headMin}"><h1 lang="te">${esc(p.headline.te)}</h1></div>
 ${p.headline.en !== p.headline.te ? `<p class="offer-en" lang="en">${esc(p.headline.en)}</p>` : "<p></p>"}
@@ -144,11 +164,11 @@ export function wrap(text, maxUnits) {
 
 const FRAME_THEME = {
   hook: { bg: COLORS.pasupu, fg: COLORS.ink, accent: COLORS.kumkum },
-  intro: { bg: COLORS.limewash, fg: COLORS.ink, accent: COLORS.neem },
+  intro: { bg: COLORS.limewash, fg: COLORS.ink, accent: COLORS.peacock },
   offer: { bg: COLORS.kumkum, fg: COLORS.limewash, accent: COLORS.pasupu },
   fact: { bg: COLORS.limewash, fg: COLORS.ink, accent: COLORS.kumkum },
-  audience: { bg: COLORS.clay, fg: COLORS.ink, accent: COLORS.neem },
-  cta: { bg: COLORS.neem, fg: COLORS.limewash, accent: COLORS.pasupu },
+  audience: { bg: COLORS.clay, fg: COLORS.ink, accent: COLORS.peacock },
+  cta: { bg: COLORS.peacock, fg: COLORS.limewash, accent: COLORS.pasupu },
 };
 
 export function frameSvg(scene, ad, { fontBase = '../assets/fonts' } = {}) {
@@ -175,9 +195,9 @@ ${fontFaceCss(fontBase)}
 .meta { font-family: ${FONT_STACK.body}; font-weight: 700; font-size: 15px; fill: ${th.fg}; }
 .tag { font-family: ${FONT_STACK.body}; font-size: 12px; fill: ${th.fg}; }
 </style>
-<defs>${mugguPattern('mg', { stroke: th.accent, dot: th.fg, size: 30, width: 1.6 })}</defs>
+<defs>${toranPattern('tr', { scale: 64 / 34, string: th.fg })}</defs>
 <rect width="${W}" height="${H}" fill="${th.bg}"/>
-<rect width="${W}" height="96" fill="url(#mg)" opacity="0.9"/>
+<rect width="${W}" height="72" fill="url(#tr)"/>
 <rect x="20" y="112" width="${W - 40}" height="2" fill="${th.accent}"/>
 <text x="28" y="146" class="meta">Scene ${scene.index + 1} of ${total}: ${esc(scene.type)}</text>
 <text x="${W - 28}" y="146" class="meta" text-anchor="end">${fmtSec(scene.durationSec)}</text>
@@ -189,27 +209,34 @@ ${fontFaceCss(fontBase)}
 `;
 }
 
+// The toran as a CSS background, for page headers (same drawing as toranPattern).
+const TORAN_URI = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='56' height='34'>${toranPattern('t').replace(/<\/?pattern[^>]*>/g, '').replace(/\n\s*/g, '').replace(/"/g, "'")}</svg>`)}")`;
+
 export const PAGE_CSS = (fontBase) => `
 ${fontFaceCss(fontBase)}
-:root { --pasupu: ${COLORS.pasupu}; --kumkum: ${COLORS.kumkum}; --neem: ${COLORS.neem}; --limewash: ${COLORS.limewash}; --ink: ${COLORS.ink}; --clay: ${COLORS.clay}; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: ${FONT_STACK.body}; color: var(--ink); background: var(--limewash); line-height: 1.5; }
-a { color: var(--neem); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
-.signboard { position: relative; background: var(--kumkum); color: var(--limewash); padding: 28px clamp(16px, 4vw, 48px) 24px; overflow: hidden; }
-.signboard .muggu { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; }
-.signboard > *:not(.muggu) { position: relative; }
-.signboard h1 { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 0; color: var(--pasupu); }
-.signboard p { margin: 6px 0 0; max-width: 70ch; }
-main { padding: 24px clamp(16px, 4vw, 48px) 64px; max-width: 1200px; }
-h2 { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: 26px; margin: 36px 0 10px; }
-.note { background: var(--pasupu); padding: 10px 14px; border-left: 6px solid var(--kumkum); max-width: 75ch; }
+:root { color-scheme: light; --pasupu: ${COLORS.pasupu}; --kumkum: ${COLORS.kumkum}; --neem: ${COLORS.neem}; --peacock: ${COLORS.peacock}; --limewash: ${COLORS.limewash}; --ink: ${COLORS.ink}; --clay: ${COLORS.clay}; --panel: #FBF7EF; --soft: #5A4A3A; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font-family: ${FONT_STACK.body}; color: var(--ink); background: #fff; line-height: 1.6; font-size: 16.5px; }
+[lang="te"] { line-height: 1.7; letter-spacing: normal; text-transform: none; }
+a { color: var(--peacock); font-weight: 700; text-underline-offset: 3px; }
+a:hover { color: var(--kumkum); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+.signboard { position: relative; background: ${TORAN_URI} repeat-x 0 0 / 56px 34px, var(--pasupu); color: var(--ink); padding: 58px clamp(16px, 4vw, 48px) 30px; border-bottom: 4px solid var(--ink); }
+.signboard h1 { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.12; margin: 0; max-width: 24ch; text-wrap: balance; }
+.signboard p { margin: 8px 0 0; max-width: 64ch; font-size: 17px; }
+main { padding: 28px clamp(16px, 4vw, 48px) 64px; max-width: 1200px; }
+h2 { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 40px 0 10px; }
+.note { background: var(--panel); padding: 14px 18px; border-left: 6px solid var(--pasupu); border-radius: 0 12px 12px 0; max-width: 75ch; }
 .te { font-size: 1.12em; }
-.en { color: #454a63; }
+.en { color: var(--soft); }
+button { font: inherit; font-weight: 700; background: var(--kumkum); color: #fff; border: 3px solid var(--ink); padding: 10px 20px; min-height: 48px; border-radius: 12px; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+button:hover { background: #951226; }
+button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 `;
 
-export const signboardHeader = (title, sub) => `<header class="signboard">${mugguBand('hdr', { stroke: COLORS.pasupu, dot: COLORS.limewash, size: 40, width: 2 })}<h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
+export const signboardHeader = (title, sub) => `<header class="signboard"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
 
 export function storyboardHtml(ad, { frameExt = 'png', fontBase = '../assets/fonts' } = {}) {
   const scenes = ad.script.scenes;
@@ -233,19 +260,20 @@ export function storyboardHtml(ad, { frameExt = 'png', fontBase = '../assets/fon
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storyboard: ${esc(ad.meta.businessName)}</title>
 <style>${PAGE_CSS(fontBase)}
-.timeline { display: flex; list-style: none; padding: 0; margin: 18px 0 6px; height: 34px; border: 2px solid var(--ink); }
-.timeline li { display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); font-weight: 700; background: var(--pasupu); min-width: 0; }
-.timeline li:nth-child(even) { background: var(--clay); }
-.timeline li:last-child { border-right: 0; }
-.scale { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 24px; }
-.scene { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-top: 2px solid var(--clay); }
-.scene img { border: 2px solid var(--ink); background: var(--clay); }
+.timeline { display: flex; gap: 3px; list-style: none; padding: 0; margin: 22px 0 6px; }
+.timeline li { flex-basis: 0; display: flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 700; background: var(--pasupu); color: var(--ink); }
+.timeline li:nth-child(even) { background: var(--peacock); color: #fff; }
+.timeline li:first-child { border-radius: 10px 0 0 10px; }
+.timeline li:last-child { border-radius: 0 10px 10px 0; }
+.scale { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); margin: 0 0 24px; }
+.scene { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 0; border-top: 2px dashed var(--ink); }
+.scene img { display: block; border: 3px solid var(--ink); border-radius: 8px; background: var(--clay); box-shadow: 6px 6px 0 var(--ink); }
 .scene h3 { font-family: ${FONT_STACK.display}; font-weight: 800; font-size: 22px; margin: 0 0 8px; text-transform: capitalize; }
 .time { font-family: ${FONT_STACK.body}; font-weight: 400; font-size: 15px; text-transform: none; margin-left: 8px; }
 dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 0; max-width: 80ch; }
 dt { font-weight: 700; }
 dd { margin: 0; }
-.flag { display: inline-block; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--kumkum); }
+.flag { display: inline-block; margin: 14px 0 0; font-size: 14px; font-weight: 700; color: var(--kumkum); border: 2px solid currentColor; border-radius: 999px; padding: 2px 12px; }
 @media (max-width: 640px) { .scene { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } }
 </style></head>
 <body>
@@ -266,7 +294,7 @@ export function indexHtml(ad, { posters, frameExt, rendered, fontBase = 'assets/
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ad kit: ${esc(ad.meta.businessName)}</title>
-<style>${PAGE_CSS(fontBase)} li { margin: 4px 0; } .thumbs { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; } .thumbs img { border: 2px solid var(--ink); max-height: 260px; width: auto; }</style></head>
+<style>${PAGE_CSS(fontBase)} main ul { padding-left: 20px; } li { margin: 6px 0; } .thumbs { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; margin-top: 24px; } .thumbs a { display: block; } .thumbs img { display: block; border: 3px solid var(--ink); border-radius: 8px; box-shadow: 8px 8px 0 var(--ink); max-height: 260px; width: auto; }</style></head>
 <body>
 ${signboardHeader(`Ad kit: ${esc(ad.meta.businessName)}`, `${ad.meta.lengthSeconds}s ${esc(ad.meta.tone)} ad. Copy engine: ${esc(ad.meta.provider)}.`)}
 <main>

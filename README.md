@@ -178,7 +178,9 @@ The woff2 files are copied into each output's `assets/fonts/` (with the OFL noti
 
 ### Design
 
-The visual language borrows from hand-painted Telugu shop boards: turmeric (pasupu) yellow boards, kumkum red borders, a neem-green phone plate, and a muggu (kolam) dot lattice as the one decorative element. Headlines auto-shrink to fit their box, and the fit result is recorded.
+The visual language borrows from a hand-painted Telugu shop board hung with a mango-leaf and marigold toran: haldi (turmeric) yellow boards with soot-black lettering, a soot name band carrying the toran, the call to action on a kumkum red ribbon, and a peacock-teal phone plate. A muggu (kolam) lattice stays as a quiet texture on the landscape poster's side panel. Headlines auto-shrink to fit their box, and the fit result is recorded. The colours live in `COLORS` in `src/render/html.js`.
+
+The hosted studio page (`app/`) uses the same identity: the toran over a haldi hero, a live poster preview that fills in as you type and switches to the Telugu poster lines once the ad is written, and the ad laid out as storyboard cards, captions shown as posts and WhatsApp lines shown as phone statuses, each with a Copy button. Its type is Baloo Tammudu 2 (headings) and Hind Guntur (text), loaded from Google Fonts; both carry Telugu and Latin. The kits keep the bundled Anek Telugu and Noto Sans Telugu so they render offline.
 
 ## Not carried over from the cloud build
 

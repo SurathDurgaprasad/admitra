@@ -13,45 +13,45 @@
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-:root { --pasupu: #F2B705; --kumkum: #B3122E; --neem: #1F4D3A; --limewash: #F3F5EF; --ink: #1C2038; --clay: #E9DFC7; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; color: var(--ink); background: var(--limewash); line-height: 1.5; }
-a { color: var(--neem); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
-.signboard { position: relative; background: var(--kumkum); color: var(--limewash); padding: 28px clamp(16px, 4vw, 48px) 24px; overflow: hidden; }
-.signboard .muggu { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; }
-.signboard > *:not(.muggu) { position: relative; }
-.signboard h1 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 0; color: var(--pasupu); }
-.signboard p { margin: 6px 0 0; max-width: 70ch; }
-main { padding: 24px clamp(16px, 4vw, 48px) 64px; max-width: 1200px; }
-h2 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 26px; margin: 36px 0 10px; }
-.note { background: var(--pasupu); padding: 10px 14px; border-left: 6px solid var(--kumkum); max-width: 75ch; }
+:root { color-scheme: light; --pasupu: #F4B400; --kumkum: #B5172F; --neem: #2E7D4F; --peacock: #0D5C63; --limewash: #FFF4D6; --ink: #20160F; --clay: #F1E3C2; --panel: #FBF7EF; --soft: #5A4A3A; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; color: var(--ink); background: #fff; line-height: 1.6; font-size: 16.5px; }
+[lang="te"] { line-height: 1.7; letter-spacing: normal; text-transform: none; }
+a { color: var(--peacock); font-weight: 700; text-underline-offset: 3px; }
+a:hover { color: var(--kumkum); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
+img { max-width: 100%; height: auto; }
+.signboard { position: relative; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'56'%20height%3D'34'%3E%3Cpath%20d%3D'M0%203Q28%2010%2056%203'%20stroke%3D'%2320160F'%20stroke-width%3D'2'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M14%206Q5%2017%2014%2030Q23%2017%2014%206Z'%20fill%3D'%232E7D4F'%20stroke%3D'%2320160F'%20stroke-width%3D'1.5'%2F%3E%3Cpath%20d%3D'M14%209V27'%20stroke%3D'%23FFF4D6'%20stroke-width%3D'1.2'%2F%3E%3Ccircle%20cx%3D'42'%20cy%3D'14'%20r%3D'7'%20fill%3D'%23E8740C'%20stroke%3D'%2320160F'%20stroke-width%3D'1.5'%2F%3E%3Ccircle%20cx%3D'42'%20cy%3D'14'%20r%3D'2.6'%20fill%3D'%23B5172F'%2F%3E%3C%2Fsvg%3E") repeat-x 0 0 / 56px 34px, var(--pasupu); color: var(--ink); padding: 58px clamp(16px, 4vw, 48px) 30px; border-bottom: 4px solid var(--ink); }
+.signboard h1 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.12; margin: 0; max-width: 24ch; text-wrap: balance; }
+.signboard p { margin: 8px 0 0; max-width: 64ch; font-size: 17px; }
+main { padding: 28px clamp(16px, 4vw, 48px) 64px; max-width: 1200px; }
+h2 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2; margin: 40px 0 10px; }
+.note { background: var(--panel); padding: 14px 18px; border-left: 6px solid var(--pasupu); border-radius: 0 12px 12px 0; max-width: 75ch; }
 .te { font-size: 1.12em; }
-.en { color: #454a63; }
+.en { color: var(--soft); }
+button { font: inherit; font-weight: 700; background: var(--kumkum); color: #fff; border: 3px solid var(--ink); padding: 10px 20px; min-height: 48px; border-radius: 12px; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+button:hover { background: #951226; }
+button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-.timeline { display: flex; list-style: none; padding: 0; margin: 18px 0 6px; height: 34px; border: 2px solid var(--ink); }
-.timeline li { display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); font-weight: 700; background: var(--pasupu); min-width: 0; }
-.timeline li:nth-child(even) { background: var(--clay); }
-.timeline li:last-child { border-right: 0; }
-.scale { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 24px; }
-.scene { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-top: 2px solid var(--clay); }
-.scene img { border: 2px solid var(--ink); background: var(--clay); }
+.timeline { display: flex; gap: 3px; list-style: none; padding: 0; margin: 22px 0 6px; }
+.timeline li { flex-basis: 0; display: flex; align-items: center; justify-content: center; min-height: 44px; font-weight: 700; background: var(--pasupu); color: var(--ink); }
+.timeline li:nth-child(even) { background: var(--peacock); color: #fff; }
+.timeline li:first-child { border-radius: 10px 0 0 10px; }
+.timeline li:last-child { border-radius: 0 10px 10px 0; }
+.scale { display: flex; justify-content: space-between; font-size: 14px; color: var(--soft); margin: 0 0 24px; }
+.scene { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 26px 0; border-top: 2px dashed var(--ink); }
+.scene img { display: block; border: 3px solid var(--ink); border-radius: 8px; background: var(--clay); box-shadow: 6px 6px 0 var(--ink); }
 .scene h3 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 8px; text-transform: capitalize; }
 .time { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 400; font-size: 15px; text-transform: none; margin-left: 8px; }
 dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 0; max-width: 80ch; }
 dt { font-weight: 700; }
 dd { margin: 0; }
-.flag { display: inline-block; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--kumkum); }
+.flag { display: inline-block; margin: 14px 0 0; font-size: 14px; font-weight: 700; color: var(--kumkum); border: 2px solid currentColor; border-radius: 999px; padding: 2px 12px; }
 @media (max-width: 640px) { .scene { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } }
 </style></head>
 <body>
-<header class="signboard"><svg class="muggu" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="hdr" width="40" height="40" patternUnits="userSpaceOnUse">
-  <path d="M20 7.199999999999999 Q27.2 12.8 32.8 20 Q27.2 27.2 20 32.8 Q12.8 27.2 7.199999999999999 20 Q12.8 12.8 20 7.199999999999999 Z" fill="none" stroke="#F2B705" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="20" cy="20" r="2.6" fill="#F3F5EF"/>
-  <circle cx="0" cy="0" r="2" fill="#F3F5EF"/><circle cx="40" cy="0" r="2" fill="#F3F5EF"/>
-  <circle cx="0" cy="40" r="2" fill="#F3F5EF"/><circle cx="40" cy="40" r="2" fill="#F3F5EF"/>
-</pattern></defs><rect width="100%" height="100%" fill="url(#hdr)"/></svg><h1>Storyboard: Vennela Tiffins</h1><p>7 scenes, 30s total, friendly tone. Generated by template engine.</p></header>
+<header class="signboard"><h1>Storyboard: Vennela Tiffins</h1><p>7 scenes, 30s total, friendly tone. Generated by template engine.</p></header>
 <main>
 <p class="note">Every Telugu line below is a draft that needs native-speaker review. Use <a href="../review/review.html">the review checklist</a> to approve each line.</p>
 <ol class="timeline" aria-label="Scene timeline"><li style="flex-grow:4" title="Scene 1: 4s"><span>1</span></li><li style="flex-grow:4" title="Scene 2: 4s"><span>2</span></li><li style="flex-grow:4.5" title="Scene 3: 4.5s"><span>3</span></li><li style="flex-grow:4.5" title="Scene 4: 4.5s"><span>4</span></li><li style="flex-grow:4.5" title="Scene 5: 4.5s"><span>5</span></li><li style="flex-grow:4" title="Scene 6: 4s"><span>6</span></li><li style="flex-grow:4.5" title="Scene 7: 4.5s"><span>7</span></li></ol>

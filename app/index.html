@@ -4,80 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdMitra: Telugu ads for local shops</title>
+<meta name="description" content="AdMitra writes a Telugu ad pack for a local shop from a short brief: a video script with a storyboard, poster lines, Instagram and Facebook captions and WhatsApp lines, each with its English meaning.">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#20160f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;600;700;800&amp;family=Hind+Guntur:wght@400;500;600;700&amp;display=swap">
+<style>:focus-visible{outline:3px solid #b5172f;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="signboard">
-  <div class="wrap">
-    <h1>AdMitra</h1>
-    <p>Your shop's next ad in Telugu: a video script with storyboard lines, poster copy, Instagram and Facebook captions, and WhatsApp lines, each with its English meaning.</p>
-    <nav><a href="#studio">Studio</a> · <a href="#plans">Plans</a> · <a href="#how">How it works</a></nav>
+<a class="skip" href="#brief">Skip to the ad form</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="mark" href="#studio">AdMitra</a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#studio">Studio</a>
+      <a href="#plans">Plans</a>
+      <a href="#how">How it works</a>
+    </nav>
   </div>
 </header>
-<main class="wrap">
-  <section id="studio" aria-labelledby="studio-h">
-    <h2 id="studio-h">Write an ad</h2>
-    <p class="hint">Type each field in English and add the Telugu on the right if you have it. Only what you write here goes into the ad: prices, discounts and claims must be in the brief to appear anywhere.</p>
-    <form id="brief" novalidate>
-      <div class="field"><label for="access">Your access code <small>from your AdMitra plan</small></label>
-        <input id="access" name="access" type="password" autocomplete="off" spellcheck="false" maxlength="24" required></div>
-      <div class="field"><label for="business_name">Business name</label><div class="pair">
-        <input id="business_name" name="business_name" maxlength="80" required>
-        <input name="business_name_te" lang="te" aria-label="Business name in Telugu (optional)" placeholder="Telugu (optional)"></div></div>
-      <div class="field"><label for="offer">Offer</label><div class="pair">
-        <textarea id="offer" name="offer" rows="2" required></textarea>
-        <textarea name="offer_te" lang="te" rows="2" aria-label="Offer in Telugu (optional)" placeholder="Telugu (optional)"></textarea></div></div>
-      <div class="field"><label for="audience">Audience</label><div class="pair">
-        <input id="audience" name="audience" required>
-        <input name="audience_te" lang="te" aria-label="Audience in Telugu (optional)" placeholder="Telugu (optional)"></div></div>
-      <div class="field"><label for="call_to_action">Call to action</label><div class="pair">
-        <input id="call_to_action" name="call_to_action" required>
-        <input name="call_to_action_te" lang="te" aria-label="Call to action in Telugu (optional)" placeholder="Telugu (optional)"></div></div>
-      <div class="row">
-        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" inputmode="tel" placeholder="+91 90000 00012" required></div>
-        <div class="field"><label for="length_seconds">Length in seconds (10 to 90)</label><input id="length_seconds" name="length_seconds" type="number" min="10" max="90" value="30" required></div>
+
+<main>
+<section id="studio" class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <h1 id="hero-title">Your shop's next ad, written in Telugu while your tea is still hot</h1>
+      <p class="lede">Type this week's offer. AdMitra writes a video script with a storyboard, poster lines, Instagram and Facebook captions and WhatsApp lines, each with its English meaning so you can check it.</p>
+    </div>
+
+    <figure class="stage" aria-labelledby="board-cap">
+      <div class="board-wrap" id="board-wrap">
+        <div class="board" id="board"></div>
+        <div class="making" id="making" hidden>
+          <p class="making-title">Writing your ad</p>
+          <ol class="making-steps">
+            <li>Checking your access code</li>
+            <li>Script and storyboard</li>
+            <li>Poster lines and captions</li>
+            <li>WhatsApp lines and fact check</li>
+          </ol>
+        </div>
       </div>
-      <fieldset class="field"><legend>Tone</legend><div class="chips" id="tones"></div></fieldset>
-      <div class="field"><label for="facts">Facts <small>one per line, up to 6; add Telugu after a | sign</small></label><textarea id="facts" name="facts" rows="3"></textarea></div>
-      <div class="field"><label for="hashtags">Hashtags <small>optional</small></label><input id="hashtags" name="hashtags"></div>
-      <p class="problems" id="problems" role="alert"></p>
-      <button type="submit" id="go">Write my ad</button>
+      <figcaption id="board-cap">Sample poster for a made-up tiffin centre. It fills in as you type.</figcaption>
+      <div class="ready" id="ready"></div>
+    </figure>
+
+    <form id="brief" class="brief" novalidate aria-labelledby="brief-title">
+      <h2 class="brief-title" id="brief-title">This week's offer</h2>
+      <p class="hint lead-hint">Type each field in English and add the Telugu if you have it. Only what you write here goes into the ad: prices, discounts and claims must be in the brief to appear anywhere.</p>
+
+      <div class="field"><label for="access">Your access code <small>from your AdMitra plan</small></label>
+        <input id="access" name="access" type="password" autocomplete="off" spellcheck="false" maxlength="24" required aria-required="true"></div>
+
+      <div class="field"><label for="business_name">Business name</label><div class="pair">
+        <input id="business_name" name="business_name" maxlength="80" required aria-required="true" autocomplete="organization" placeholder="Vennela Tiffins">
+        <input name="business_name_te" lang="te" aria-label="Business name in Telugu (optional)" placeholder="In Telugu, optional"></div></div>
+
+      <div class="field"><label for="offer">The offer</label><div class="pair">
+        <textarea id="offer" name="offer" rows="2" required aria-required="true" aria-describedby="offer-hint" placeholder="Free filter coffee with every breakfast plate this week"></textarea>
+        <textarea name="offer_te" lang="te" rows="2" aria-label="Offer in Telugu (optional)" placeholder="In Telugu, optional"></textarea></div>
+        <small class="hint" id="offer-hint">Write it the way you would say it to a customer. This line becomes the poster headline.</small></div>
+
+      <div class="field"><label for="audience">Who it is for</label><div class="pair">
+        <input id="audience" name="audience" required aria-required="true" placeholder="Office-goers and families nearby">
+        <input name="audience_te" lang="te" aria-label="Audience in Telugu (optional)" placeholder="In Telugu, optional"></div></div>
+
+      <div class="field"><label for="call_to_action">What customers should do</label><div class="pair">
+        <input id="call_to_action" name="call_to_action" required aria-required="true" placeholder="Visit us or call to order ahead">
+        <input name="call_to_action_te" lang="te" aria-label="Call to action in Telugu (optional)" placeholder="In Telugu, optional"></div></div>
+
+      <div class="row two">
+        <div class="field"><label for="phone">Phone for orders</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" required aria-required="true" aria-describedby="phone-hint" placeholder="+91 90000 00012">
+          <small class="hint" id="phone-hint">Goes on the poster plate.</small></div>
+        <div class="field"><label for="length_seconds">Video length in seconds</label><input id="length_seconds" name="length_seconds" type="number" min="10" max="90" value="30" required aria-describedby="length-hint">
+          <small class="hint" id="length-hint">10 to 90. The scenes always add up to this.</small></div>
+      </div>
+
+      <fieldset><legend>Tone</legend><div class="chips" id="tones"></div></fieldset>
+
+      <details class="more" id="more">
+        <summary><span class="more-label">Facts and hashtags</span> <span class="more-sub">timings, menu, parcel, up to 6 facts</span></summary>
+        <div class="more-body">
+          <div class="field"><label for="facts">Facts <small>one per line; add Telugu after a | sign</small></label>
+            <textarea id="facts" name="facts" rows="3" aria-describedby="facts-hint" placeholder="Open from 6:30 AM&#10;Parcel available"></textarea>
+            <small class="hint" id="facts-hint">The first three show on the poster. To add Telugu, write the English, then a | sign, then the Telugu.</small></div>
+          <div class="field"><label for="hashtags">Hashtags <small>optional, without the # sign</small></label><input id="hashtags" name="hashtags" placeholder="VennelaTiffins SankrantiBreakfast"></div>
+        </div>
+      </details>
+
+      <div class="problems" id="problems" role="alert"></div>
+      <div class="actions">
+        <button type="submit" class="go" id="go">Write my ad</button>
+        <button type="button" class="ghost" id="sample">Fill in the sample shop</button>
+        <button type="button" class="link-btn" id="clear">Clear the form</button>
+      </div>
       <p class="status" id="status" role="status"></p>
+      <p class="mode" id="mode"></p>
     </form>
-  </section>
+  </div>
+</section>
 
-  <section id="result" aria-labelledby="result-h" hidden>
-    <h2 id="result-h">Your ad</h2>
-    <p class="note">Every Telugu line needs a native speaker's check before you use it. The English meaning is shown under each line.</p>
-    <p id="usage"></p>
-    <ul id="warnings" class="warnings"></ul>
-    <h3>Script</h3>
-    <div class="table-wrap"><table id="script"><thead><tr><th>Time</th><th>Visual</th><th>Voiceover</th><th>On screen</th></tr></thead><tbody></tbody></table></div>
-    <h3>Poster copy</h3><div id="poster" class="lines"></div>
-    <h3>Captions</h3><div id="captions" class="lines"></div>
-    <h3>WhatsApp lines</h3><div id="whatsapp" class="lines"></div>
-    <p><button type="button" id="download" class="ghost">Download ad.json</button></p>
-    <p class="hint">PNG posters and storyboard frames are made from the same brief with the AdMitra command line on a computer (see README).</p>
-  </section>
+<section id="result" class="pack" aria-labelledby="result-h" hidden>
+  <div class="wrap">
+    <div class="pack-head">
+      <h2 id="result-h" tabindex="-1">Your ad</h2>
+      <div class="gloss-toggle"><input type="checkbox" id="gloss" checked><label for="gloss">Show English meaning</label></div>
+    </div>
+    <p class="usage" id="usage"></p>
+    <div class="note">
+      <h3>Check before you post</h3>
+      <p>Every Telugu line needs a native speaker's check before you use it. The English meaning is shown under each line.</p>
+      <ul id="warnings" class="warnings"></ul>
+    </div>
+    <div class="tabs scroll" role="tablist" aria-label="Parts of the ad" id="tabs"></div>
+    <div id="panels">
+      <div class="panel" role="tabpanel" id="panel-script" aria-labelledby="tab-script" tabindex="0">
+        <p class="panel-lede" id="script-lede"></p>
+        <ol class="timeline" id="timeline"></ol>
+        <div class="boards" id="script"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-poster" aria-labelledby="tab-poster" tabindex="0">
+        <p class="panel-lede">These lines are on the poster at the top of the page, word for word from your brief.</p>
+        <ul id="poster" class="lines"></ul>
+        <p class="hint mt">PNG posters and storyboard frames are made from the same brief with the AdMitra command line on a computer (see README).</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-captions" aria-labelledby="tab-captions" tabindex="0">
+        <div class="posts" id="captions"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-whatsapp" aria-labelledby="tab-whatsapp" tabindex="0">
+        <p class="panel-lede" id="whatsapp-lede"></p>
+        <div class="wa-row" id="whatsapp"></div>
+      </div>
+    </div>
+    <p class="sr-only" id="copy-status" aria-live="polite"></p>
+    <div class="save"><button type="button" id="download" class="ghost">Download ad.json</button><span class="hint">Everything above as one file, the same ad.json the command line writes.</span></div>
+  </div>
+</section>
 
-  <section id="plans" aria-labelledby="plans-h">
+<section id="plans" class="plans" aria-labelledby="plans-h">
+  <div class="wrap">
     <h2 id="plans-h">One flat monthly price</h2>
-    <p class="hint">Each plan is a monthly quota of ad packs, revisions included. Unused packs don't carry over.</p>
-    <ul class="plans" id="plan-row"></ul>
-    <p class="hint">Proposed launch prices. Payments open when the studio goes live.</p>
-  </section>
+    <p class="lede">Each plan is a monthly quota of ad packs, revisions included. Unused packs don't carry over.</p>
+    <ul class="plan-row" id="plan-row"></ul>
+    <p class="fine">Proposed launch prices. Payments open when the studio goes live.</p>
+  </div>
+</section>
 
-  <section id="how" aria-labelledby="how-h">
+<section id="how" class="how" aria-labelledby="how-h">
+  <div class="wrap">
     <h2 id="how-h">From offer to WhatsApp in three steps</h2>
-    <ol>
-      <li><b>Tell us the offer.</b> Name, offer, who it is for and how customers order.</li>
+    <ol class="steps">
+      <li><b>Tell us the offer.</b> Name, offer, who it is for and how customers order. Two minutes on a phone.</li>
       <li><b>Check the Telugu.</b> Every line comes with its English meaning, so you can approve it or ask for a change.</li>
       <li><b>Post it.</b> Copy the captions and WhatsApp lines; the poster uses your own words from the brief.</li>
     </ol>
-  </section>
+  </div>
+</section>
 </main>
-<footer class="foot wrap"><p>AdMitra · Terms, privacy and refund pages are still to be written before launch.</p></footer>
+
+<footer class="foot"><div class="wrap"><p>AdMitra. Terms, privacy and refund pages are still to be written before launch. The sample shop and its phone number are made up.</p></div></footer>
 </body>
 </html>
