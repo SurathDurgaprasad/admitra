@@ -1,6 +1,14 @@
-# Admitra: Telugu ad studio for small local businesses
+# AdMitra
 
-Admitra turns a short brief (business name, offer, audience, tone, length, call to action, phone, facts) into a ready-to-review Telugu ad kit:
+**A free, open-source studio that turns a shop's weekly offer into a Telugu ad pack: video script, storyboard, posters, captions and WhatsApp lines, each with its English meaning.**
+
+<!-- add a screenshot here: docs/screenshot.png (the studio page with a written ad) -->
+
+Live demo: coming soon (link placeholder)
+
+AdMitra is for small local businesses in Andhra Pradesh and Telangana (tiffin centres, sweet shops,
+salons, kirana stores) and for anyone who helps them advertise. You type a short brief in English, with
+Telugu where you have it, and AdMitra writes:
 
 1. **Ad script** in Telugu with an English meaning for every line: scene, visual, voiceover, on-screen text and duration. Durations always add up exactly to the requested length.
 2. **Storyboard**: one 9:16 frame per scene as SVG and PNG, plus an HTML storyboard page with a timeline.
@@ -9,35 +17,65 @@ Admitra turns a short brief (business name, offer, audience, tone, length, call 
 5. **WhatsApp broadcast lines**: 3 to 5 short variants, each with an English meaning.
 6. **Native-review checklist** (`review/review.html` with approve checkboxes and notes, plus `review/review.csv`). Every Telugu line is flagged "needs native-speaker review".
 
-Copy comes from a deterministic template engine by default. An optional Claude provider can draft the copy instead. Either way a **fact guard** rejects any number or claim (price, %, discount, "free", "best", guarantee and so on) that is not in the brief.
+A **fact guard** rejects any number or claim (price, %, discount, "free", "best", guarantee and so on) that is not in the brief, whoever wrote the copy.
 
 > **Telugu needs native review.** All Telugu in this repository (template phrases, sample briefs, test inputs and the generated examples) was machine-written and has not been checked by a native speaker. Every string is listed in [NATIVE_REVIEW.md](NATIVE_REVIEW.md) with its file, key, text, intended English meaning and the status "needs native-speaker review". Do not publish an ad until a native Telugu speaker has approved its lines in the review checklist.
 
 All businesses and phone numbers in this repo are invented (`+91 90000 000XX`).
 
-Two ways to run it:
+## Features
 
-- **On your computer** (CLI or local web form): the full kit above, PNGs included.
-- **Hosted studio** for paying shops (carried over from the cloud build): a Cloudflare Worker serves `app/`
-  (landing page, plans, studio form) and `/api/generate`, which checks the shop's **access code** and
-  **monthly plan limit** (Starter ₹1,499, Business ₹4,999, Premium ₹9,999 a month; proposed prices) and
-  returns the ad as `ad.json` (script, captions, WhatsApp lines, poster copy). No PNGs there: Workers have no
-  Chromium. See [HOSTING-PLAN.md](HOSTING-PLAN.md).
+- **Free for everyone, no account.** The studio page writes an ad as soon as you press Write my ad.
+- **Template mode with no key at all.** A deterministic Telugu phrase engine writes the copy, using only what is in your brief. It also runs right in the browser, so the GitHub Pages site works with no server.
+- **Bring your own Claude key** for Claude-written copy, still fact-checked.
+- **A live poster preview** that fills in as you type and switches to the Telugu poster lines once the ad is written.
+- **Full kit on your computer**: the command line writes PNG posters, storyboard frames and the review checklist.
+- **English meaning under every Telugu line**, so a shop owner can check what an ad says.
 
-## Setup
+## Bring your own Claude key (BYOK) and privacy
 
-Requirements: Node 22 or newer (tested on Node 24, Windows 11; the test glob and the `node:sqlite` hosted-studio
-tests need 22+). Everything installs locally into `node_modules/`; nothing global.
+Without a key, the studio is in **template mode**: AdMitra's templates write the copy and the page says
+"Template mode: add your Claude key for AI-written results".
+
+To have Claude write the copy, press **Claude key** at the top of the studio page and paste your own
+Anthropic API key (get one at <https://platform.claude.com/settings/keys>).
+
+- The key stays in your browser: in `sessionStorage` (forgotten when you close the tab) or, if you tick
+  **Remember on this device**, in `localStorage`. **Remove key** deletes it from both.
+- It is sent only with your own AI requests, in the `X-Anthropic-Key` header of `POST /api/generate`, and
+  never in a URL. The server builds a Claude client from it for that one request and never stores, logs or
+  returns it (tests check responses and logs for it).
+- **Usage is billed to your own Anthropic account.** AdMitra itself costs nothing.
+- The model is `claude-opus-5-5` (set `ADMITRA_MODEL` on the server to change it).
+- The hosted studio ignores a server-wide `ANTHROPIC_API_KEY` unless its host sets `USE_SERVER_KEY=1`
+  (off by default), so a public demo never spends its owner's money.
+- On GitHub Pages with no API connected (see `app/config.js`), the template engine runs in the browser and
+  a saved key is not used; the page says so.
+
+## Run locally
+
+Requirements: Node 22 or newer. Everything installs locally into `node_modules/`; nothing global.
 
 ```bash
+git clone https://github.com/SurathDurgaprasad/admitra
+cd admitra
 npm install
 ```
 
-Rendering uses Playwright's Chromium. `playwright` is pinned to `1.62.1` because that version matches the Chromium build (revision 1234) already present in this machine's Playwright cache. On another machine, if no matching browser is installed, run `npx playwright install chromium` once, or point `ADMITRA_CHROMIUM_PATH` at any Chrome/Chromium executable. If the matching build is missing, Admitra also falls back to the newest Chromium it finds in the Playwright cache.
+### The studio page (same as the hosted demo)
 
-## Usage
+```bash
+node src/cli.js studio            # http://127.0.0.1:7860, Ctrl+C to stop  (or: npm run studio)
+```
 
-### Command line
+This serves `app/` and the API on one port. Nothing is written to disk. `--port` and `--host` change the
+address (or set `PORT`).
+
+### Command line: the full kit with PNGs
+
+Rendering uses Playwright's Chromium. `playwright` is pinned to `1.62.1`; if no matching browser is
+installed, run `npx playwright install chromium` once, or point `ADMITRA_CHROMIUM_PATH` at any
+Chrome/Chromium executable. Admitra also falls back to the newest Chromium it finds in the Playwright cache.
 
 ```bash
 # full kit with PNGs (about 5 seconds)
@@ -49,7 +87,7 @@ node src/cli.js generate --brief test/fixtures/chinni-mobile.json --out outputs/
 # check a brief without generating
 node src/cli.js validate --brief my-brief.yaml
 
-# optional: let Claude draft the copy (needs ANTHROPIC_API_KEY; still fact-guarded)
+# optional: let Claude draft the copy (needs ANTHROPIC_API_KEY in your shell; still fact-guarded)
 node src/cli.js generate --brief my-brief.yaml --provider anthropic [--strict]
 ```
 
@@ -57,14 +95,14 @@ node src/cli.js generate --brief my-brief.yaml --provider anthropic [--strict]
 
 Flags: `--no-render` skips Chromium; `--strict` makes the run fail when LLM copy breaks the fact guard (otherwise Admitra falls back to the template engine and records a warning); `--no-draft-tag` removes the small "needs native review" tag from posters (use only after review).
 
-### Web form
+### Local web form that writes the full kit
 
 ```bash
 node src/cli.js serve --port 3000     # http://127.0.0.1:3000, Ctrl+C to stop
 ```
 
-The form binds to 127.0.0.1 only (`--host` changes that; only use `0.0.0.0` inside a container whose port is
-published to localhost, as the [Dockerfile](Dockerfile) does). Each English field has an optional Telugu field next to it; facts go one per line as `English | Telugu`. Results are written to `outputs/<business>-<timestamp>/` and linked from the result page.
+The form binds to 127.0.0.1 only and writes results to `outputs/<business>-<timestamp>/`. It has no login,
+so keep it on your own computer. `Dockerfile.kit` runs it in a container with Chromium inside.
 
 ### Brief format
 
@@ -100,43 +138,68 @@ hashtags: [VennelaTiffins]
 | `render-report.json` | Font check, shaping probe and headline-fit results from Chromium |
 | `assets/fonts/` | The bundled OFL fonts the HTML uses |
 
-### Hosted studio (Cloudflare Worker)
+## Run tests
 
-`worker/index.js` serves `app/` as static assets and sends `/api/*` to `src/hosted/api.js`:
+```bash
+npm test     # node --test --test-concurrency=1 "test/*.test.js"
+```
 
-| Route | Who | Purpose |
-|---|---|---|
-| `GET /api/health` | anyone | `{ mode: "template" \| "claude", access: "code", database }`, no secrets |
-| `GET /api/usage` | shop (header `X-Access-Code`) | this month's packs used and the plan limit |
-| `POST /api/generate` | shop (header `X-Access-Code`) | body = a brief as JSON (same fields as the YAML above); answers `{ ad, used, limit, plan }` |
+No network calls: the Anthropic client is a fake object injected into the provider. See [TESTING.md](TESTING.md)
+for coverage, the latest run and known gaps.
 
-The brief goes through `normalizeBrief`, copy through `generateAd` (template engine, or Claude when the
-`ANTHROPIC_API_KEY` secret is set) and the fact guard, exactly as in the CLI. Limits: a monthly pack quota per
-plan and a site-wide `DAILY_GENERATION_CAP`; a pack that fails is given back. The response starts at once and
-sends a space every 15 seconds while Claude writes, so phones keep the connection. Make a customer with
-`node scripts/new-customer.js "Shop name" starter|business|premium` (prints the code once and the SQL; only the
-code's SHA-256 is stored). Deploy steps are in [HOSTING-PLAN.md](HOSTING-PLAN.md).
+## Deploy for free
+
+No paid plan and no card are needed. Details and checks are in [HOSTING.md](HOSTING.md).
+
+- **Front end on GitHub Pages.** `.github/workflows/pages.yml` runs `node scripts/build-pages.js`, which copies
+  `app/` and the browser engine (`engine/`) into `_site/`, and deploys it on every push to `main` (and by hand).
+  It skips the deploy while the repository is private. Turn on Pages with "Source: GitHub Actions" in the
+  repository settings. Asset paths are relative, so it works under `/admitra/`.
+- **API on a Hugging Face Space** (Docker, free CPU basic). The `Dockerfile` runs `node src/cli.js studio` on
+  port 7860 as a non-root user, with no secrets. Create a Docker Space, add the secret `HF_TOKEN` and the
+  variable `HF_SPACE` (for example `your-name/admitra`) to this repository, and run the
+  "Deploy API to Hugging Face Space" workflow. The Space serves the studio page too.
+- **Connect the two:** set the repository variable `ADMITRA_API_BASE` to the Space address
+  (`https://your-name-admitra.hf.space`) and re-run the Pages workflow; it writes `apiBase` into `config.js`.
+  The API allows calls from `https://surathdurgaprasad.github.io` and localhost; add other origins with
+  `ALLOWED_ORIGINS`.
+- **Optional: Cloudflare Workers** (free plan, no database): `npx wrangler@4 deploy` serves `app/` and the
+  API from `worker/index.js`.
 
 ## Environment variables
 
 All optional; see [.env.example](.env.example). Secrets are read from the environment only and never written to outputs.
 
-| Variable | Purpose |
-|----------|---------|
-| `ANTHROPIC_API_KEY` | Enables `--provider anthropic`. Without it the template engine is used. |
-| `ADMITRA_MODEL` | Model for the Anthropic provider (default `claude-opus-5-5`). |
-| `ADMITRA_PROVIDER` | Default provider when `--provider` is not given (`template` or `anthropic`). |
-| `ADMITRA_CHROMIUM_PATH` | Chrome/Chromium executable to use if Playwright's own build is missing. |
-| `DAILY_GENERATION_CAP` | Hosted studio only (`wrangler.toml`): site-wide ad packs per day, default 200. |
+| Variable | Where | Purpose |
+|----------|-------|---------|
+| `ANTHROPIC_API_KEY` | CLI, local web form | Enables `--provider anthropic`. The hosted studio ignores it unless `USE_SERVER_KEY=1`. |
+| `USE_SERVER_KEY` | Hosted studio | `1` lets visitors without a key use `ANTHROPIC_API_KEY` (billed to the host). Default off. |
+| `ADMITRA_MODEL` | All | Claude model (default `claude-opus-5-5`). |
+| `ADMITRA_PROVIDER` | CLI | Default provider when `--provider` is not given (`template` or `anthropic`). |
+| `ADMITRA_CHROMIUM_PATH` | CLI | Chrome/Chromium executable to use if Playwright's own build is missing. |
+| `RATE_LIMIT_PER_HOUR` | Hosted studio | Ad packs per visitor address per hour, in memory (default 30). |
+| `ALLOWED_ORIGINS` | Hosted studio | Extra browser origins allowed to call the API, comma separated. |
+| `PORT` | Hosted studio | Port for `node src/cli.js studio` (default 7860). |
 
-The hosted Worker reads `ANTHROPIC_API_KEY` as a Cloudflare secret and `ADMITRA_MODEL` from `wrangler.toml`.
+## Hosted API
 
-## Architecture
+| Route | Purpose |
+|---|---|
+| `GET /api/health` | `{ ok, byok: true, mode: "template" \| "claude", model }`; `mode` is what runs without a visitor key. No secrets |
+| `POST /api/generate` | Body: a brief as JSON (same fields as the YAML above). Optional header `X-Anthropic-Key`. Answers `{ ad, usedKey: "yours" \| "server" \| "none" }` |
+
+The brief goes through `normalizeBrief`, copy through `generateAd` and the fact guard, exactly as in the CLI.
+If Claude fails (for example the key is refused), the templates write the ad and a warning says why. The
+response starts at once and sends a space every 15 seconds while Claude writes, so phones keep the connection.
+No PNGs here: the hosted studio has no Chromium.
+
+## Project structure
 
 ```
-brief.yaml/json or web form
+brief.yaml/json or the studio form
         |
-  src/brief.js        validate + normalise into bilingual fields {en, te, teSource}
+  src/brief-core.js   validate + normalise into bilingual fields {en, te, teSource} (no Node imports)
+  src/brief.js        YAML/JSON file loading for the CLI
         |
   src/timing.js       scene plan; half-second largest-remainder allocation (sums exactly to length)
         |
@@ -149,13 +212,15 @@ brief.yaml/json or web form
         |
   src/pipeline.js     writes markdown, JSON, SVG, HTML; src/render/browser.js screenshots through Chromium
   src/review.js       review CSV + HTML checklist
-  src/server.js       local web form (node:http)
-  src/cli.js          generate | validate | serve
-  src/hosted/         hosted studio API: access codes, plan limits, D1 usage store (api.js, access.js)
-  worker/index.js     Cloudflare Worker entry: app/ static assets + /api/*
-  app/                studio page; app/lib holds code shared with src/ (brief-form.js, plans.js, view.js)
-  migrations/         D1 schema for customers, usage counters, token log
+  src/server.js       local web form that writes the full kit (node:http)
+  src/cli.js          generate | validate | serve | studio
+  src/hosted/         hosted studio: api.js (BYOK, CORS), limits.js (rate limit), node-server.js
+  src/engine-files.js the engine files that also run in the browser
+  worker/index.js     optional Cloudflare Worker entry: app/ static assets + /api/*
+  app/                studio page; config.js (apiBase); app/lib holds code shared with src/ and the key store
+  scripts/build-pages.js     builds the GitHub Pages site (_site/)
   scripts/native-review.js   builds NATIVE_REVIEW.md by scanning the project for Telugu
+  hf-space/README.md         Hugging Face Space card, copied over README.md when deploying
 ```
 
 Provider interface: `{ name, generateCopy(brief, plan) -> { scenes[{visual, voiceover{te,en}, onscreen{te,en}}], captions{instagram, facebook}, whatsapp[{te,en}] } }`. Timings, hashtags, poster copy and review flags are never taken from a provider.
@@ -180,17 +245,15 @@ The woff2 files are copied into each output's `assets/fonts/` (with the OFL noti
 
 The visual language borrows from a hand-painted Telugu shop board hung with a mango-leaf and marigold toran: haldi (turmeric) yellow boards with soot-black lettering, a soot name band carrying the toran, the call to action on a kumkum red ribbon, and a peacock-teal phone plate. A muggu (kolam) lattice stays as a quiet texture on the landscape poster's side panel. Headlines auto-shrink to fit their box, and the fit result is recorded. The colours live in `COLORS` in `src/render/html.js`.
 
-The hosted studio page (`app/`) uses the same identity: the toran over a haldi hero, a live poster preview that fills in as you type and switches to the Telugu poster lines once the ad is written, and the ad laid out as storyboard cards, captions shown as posts and WhatsApp lines shown as phone statuses, each with a Copy button. Its type is Baloo Tammudu 2 (headings) and Hind Guntur (text), loaded from Google Fonts; both carry Telugu and Latin. The kits keep the bundled Anek Telugu and Noto Sans Telugu so they render offline.
+The hosted studio page (`app/`) uses the same identity: the toran over a haldi hero, a live poster preview that fills in as you type and switches to the Telugu poster lines once the ad is written, and the ad laid out as storyboard cards, captions shown as posts and WhatsApp lines shown as phone statuses, each with a Copy button. Its type is Baloo Tammudu 2 (headings) and Hind Guntur (text), loaded from Google Fonts; both carry Telugu and Latin. The kits keep the bundled Anek Telugu and Noto Sans Telugu so they render offline. The free and open source band and the Claude key dialog reuse the peacock band and the soot-shadowed white boards; the run-it-yourself card is painted as a slate board.
 
-## Not carried over from the cloud build
+## Contributing
 
-The cloud build (`main` history) had its own generator with a different brief and pack format (price, MRP,
-category, language, an "idea" section), a Pillow + ffmpeg renderer (`scripts/render_assets.py`) that made a
-1080x1350 poster, a status image and a silent 15 s MP4, a hand-written Kesari Kunda Biryani sample pack, and a
-live poster preview in the browser. They were left out because they are a second implementation of what this
-engine does (template/Claude copy, Chromium rendering, which shapes Telugu conjuncts correctly) with its own
-Telugu text. The 15 s video and the in-browser poster preview are the features worth porting later.
+Contributions are welcome, and the most useful one is a **native Telugu speaker's review**:
+[NATIVE_REVIEW.md](NATIVE_REVIEW.md) lists every Telugu string with its intended meaning. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to run the project, the tests and what a good pull request looks like.
 
-## Tests
+## Licence
 
-`npm test`. See [TESTING.md](TESTING.md) for coverage, the latest run and known gaps. Tests make no network calls; the Anthropic client is a fake object injected into the provider.
+[MIT](LICENSE), Copyright (c) 2026 Surath Durgaprasad. The bundled fonts (Anek Telugu, Noto Sans Telugu) are
+under the SIL Open Font License; see `examples/vennela-tiffins/assets/fonts/OFL-NOTICE.txt`.

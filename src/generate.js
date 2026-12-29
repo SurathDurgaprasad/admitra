@@ -4,7 +4,7 @@ import { planScenes } from './timing.js';
 import { TemplateProvider } from './providers/template.js';
 import { findViolations, FactGuardError } from './factGuard.js';
 import { PHRASES, TONE_HASHTAGS } from './templates/phrases.js';
-import { hasTelugu } from './brief.js';
+import { hasTelugu } from './brief-core.js';
 
 export const VERSION = '0.1.0';
 export const REVIEW_STATUS = 'needs native-speaker review';

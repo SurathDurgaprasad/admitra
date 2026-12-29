@@ -1,9 +1,12 @@
-// Hosted studio page. Sends the brief to /api/generate with the customer's access code and shows
-// the ad (same ad.json the CLI writes). All text is inserted with textContent, never as HTML; the only
-// markup set with innerHTML is the fixed poster artwork below, which holds no user text.
+// Studio page. Free for everyone. Sends the brief to the API (api/generate) and shows the ad (same
+// ad.json the CLI writes). With the visitor's own Claude key saved, the key goes with that request in
+// the X-Anthropic-Key header and Claude writes the copy; without it the template engine does. When no
+// API answers (GitHub Pages without apiBase in config.js), the template engine runs here in the browser.
+// All text is inserted with textContent, never as HTML; the only markup set with innerHTML is the fixed
+// poster artwork below, which holds no user text.
 import { formToRawBrief } from './lib/brief-form.js';
-import { PLANS } from './lib/plans.js';
 import { readAdResponse, scriptRows, adLines } from './lib/view.js';
+import { createKeyStore, looksLikeKey, aiHeaders, apiUrl } from './lib/key-store.js';
 
 {
   const $ = (id) => document.getElementById(id);
@@ -21,7 +24,12 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
   const form = $('brief');
   let lastAd = null;
   let busy = false;
-  let mode = 'template';
+  // What answers: 'api' (a server with the hosted API) or 'browser' (template engine in this page).
+  let backend = 'unknown';
+  let serverMode = 'template';
+  let health = null; // the /api/health check, awaited before the first ad
+  const apiBase = globalThis.ADMITRA_CONFIG?.apiBase || '';
+  const keys = createKeyStore({ session: globalThis.sessionStorage, local: globalThis.localStorage });
 
   // ---------- form ----------
   for (const t of TONES) {
@@ -43,7 +51,6 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     hashtags: 'VennelaTiffins SankrantiBreakfast',
   };
   const REQUIRED = [
-    ['access', 'Add your access code.'],
     ['business_name', 'Add the business name.'],
     ['offer', 'Describe the offer in a line.'],
     ['audience', 'Say who the ad is for.'],
@@ -222,7 +229,9 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     lastAd = ad;
     $('result').hidden = false;
     $('result-h').textContent = `Your ad for ${ad.meta.businessName}`;
-    $('usage').textContent = `${result.plan} plan: used ${result.used} of ${result.limit} ad packs this month.`;
+    $('usage').textContent = ad.meta.provider === 'anthropic'
+      ? `Written by Claude${result.usedKey === 'yours' ? ' with your key' : ''}, then fact-checked against your brief.`
+      : 'Written by AdMitra\'s Telugu templates, using only your brief.';
     $('warnings').replaceChildren(...ad.warnings.map((w) => el('li', w)));
 
     // script and storyboard
@@ -307,16 +316,90 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
 
-  // ---------- plans ----------
-  $('plan-row').replaceChildren(...PLANS.map((p) => {
-    const li = el('li', undefined, 'plan');
-    const amt = el('p', `₹${p.price.toLocaleString('en-IN')} `, 'amt');
-    amt.append(el('small', 'a month'));
-    const ul = el('ul');
-    ul.append(el('li', `${p.generations} ad packs a month`), el('li', `${p.posters} posters`), el('li', p.videos ? `${p.videos} videos` : 'No video'));
-    li.append(el('h3', p.name), amt, ul);
-    return li;
-  }));
+  // ---------- your Claude key ----------
+  const usingKey = () => backend === 'api' && Boolean(keys.get());
+  function paintEngine() {
+    const saved = Boolean(keys.get());
+    let label;
+    let note;
+    if (usingKey()) {
+      label = 'Using your key';
+      note = 'Claude writes the copy, then a fact check makes sure it only uses what is in your brief.';
+    } else if (saved && backend === 'browser') {
+      label = 'Template mode';
+      note = 'This page has no AI server connected, so your key is not used here. AdMitra\'s Telugu templates write the copy.';
+    } else if (backend === 'api' && serverMode === 'claude') {
+      label = 'Claude mode';
+      note = 'This studio\'s own key writes the copy. Add your Claude key to use your own account instead.';
+    } else {
+      label = 'Template mode';
+      note = 'Add your Claude key for AI-written results. Until then AdMitra\'s Telugu templates write the copy, using only what is in your brief.';
+    }
+    $('engine').classList.toggle('on', usingKey());
+    $('engine-label').textContent = label;
+    $('engine-note').textContent = note;
+    $('key-open').textContent = saved ? 'Change your Claude key' : 'Add your Claude key';
+    $('key-state').textContent = saved
+      ? `${label}. A key is saved ${keys.remembered() ? 'on this device' : 'in this tab until you close it'}.`
+      : 'Template mode. No key saved.';
+    $('key-remove').hidden = !saved;
+  }
+
+  const dialog = $('key-dialog');
+  const keyInput = $('key-input');
+  function keyError(text) {
+    $('key-error').textContent = text;
+    $('key-error').hidden = !text;
+    if (text) keyInput.setAttribute('aria-invalid', 'true'); else keyInput.removeAttribute('aria-invalid');
+  }
+  function openKeys() {
+    keyInput.value = ''; // never prefilled
+    keyError('');
+    $('key-remember').checked = keys.remembered();
+    paintEngine();
+    dialog.showModal();
+    keyInput.focus();
+  }
+  for (const b of document.querySelectorAll('[data-open-key]')) b.addEventListener('click', openKeys);
+  $('key-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { keyInput.value = ''; });
+  keyInput.addEventListener('input', () => { if ($('key-error').textContent && looksLikeKey(keyInput.value)) keyError(''); });
+  $('key-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = keyInput.value.trim();
+    if (!value) { keyError('Paste your key first. It starts with sk-ant-.'); keyInput.focus(); return; }
+    if (!looksLikeKey(value)) { keyError("That doesn't look like a Claude API key. Keys start with sk-ant- and have no spaces."); keyInput.focus(); return; }
+    if (!keys.save(value, $('key-remember').checked)) { keyError('This browser would not store the key. Turn off private browsing or allow site storage, then try again.'); return; }
+    dialog.close();
+    paintEngine();
+    $('status').textContent = backend === 'browser'
+      ? 'Key saved. This page has no AI server connected, so the templates still write the copy.'
+      : 'Key saved. Claude will write your next ad.';
+  });
+  $('key-remove').addEventListener('click', () => {
+    keys.clear();
+    dialog.close();
+    paintEngine();
+    $('status').textContent = 'Key removed from this browser. The templates write the copy now.';
+  });
+
+  // ---------- template engine in the browser (no API on this site) ----------
+  let engine = null;
+  const loadEngine = async () => {
+    engine ??= Promise.all([import('./engine/generate.js'), import('./engine/brief-core.js')])
+      .then(([g, b]) => ({ generateAd: g.generateAd, normalizeBrief: b.normalizeBrief, BriefError: b.BriefError }));
+    return engine;
+  };
+  async function writeInBrowser(raw) {
+    const { generateAd, normalizeBrief, BriefError } = await loadEngine();
+    try {
+      return { ok: true, result: { ad: await generateAd(normalizeBrief(raw)), usedKey: 'none' } };
+    } catch (err) {
+      if (err instanceof BriefError) return { ok: false, message: `Fix the brief and try again. ${err.problems.join('; ')}.` };
+      return { ok: false, message: 'The ad mentioned something that is not in your brief, so it was not used. Add the fact to the brief or change the wording.' };
+    }
+  }
 
   // ---------- write the ad ----------
   async function writeAd() {
@@ -335,14 +418,25 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     let i = 0;
     tick(0);
     // The steps only show that work is going on; the last one waits for the studio's answer.
-    const timer = setInterval(() => { if (i < steps.length - 1) tick(++i); }, mode === 'claude' ? 6000 : 700);
+    if (health) await health;
+    const claude = usingKey() || (backend === 'api' && serverMode === 'claude');
+    const timer = setInterval(() => { if (i < steps.length - 1) tick(++i); }, claude ? 6000 : 400);
     try {
-      const res = await fetch('/api/generate', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-access-code': data.get('access') || '' },
-        body: JSON.stringify(formToRawBrief(data)),
-      });
-      const out = readAdResponse(res.status, await res.text());
+      let out;
+      let status = 200;
+      if (backend === 'api') {
+        const res = await fetch(apiUrl(apiBase, 'api/generate'), {
+          method: 'POST',
+          headers: aiHeaders(usingKey() ? keys.get() : ''),
+          body: JSON.stringify(formToRawBrief(data)),
+          referrerPolicy: 'no-referrer',
+        });
+        status = res.status;
+        out = readAdResponse(res.status, await res.text());
+      } else {
+        await wait(calm.matches ? 0 : 900);
+        out = await writeInBrowser(formToRawBrief(data));
+      }
       tick(steps.length);
       await wait(calm.matches ? 0 : 200);
       $('making').hidden = true;
@@ -350,7 +444,7 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
       else {
         $('status').textContent = '';
         showProblems('The ad was not written.', out.message);
-        if (res.status === 401) $('access').setAttribute('aria-invalid', 'true');
+        if (status === 400 && /API key/.test(out.message)) $('key-open').focus();
         preview();
       }
     } catch {
@@ -389,13 +483,11 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     $('more').open = true;
     showProblems('', '');
     preview();
-    $('access').focus();
-    $('status').textContent = 'Sample shop filled in. Add your access code, then press Write my ad.';
+    $('go').focus();
+    $('status').textContent = 'Sample shop filled in. Press Write my ad.';
   });
   $('clear').addEventListener('click', () => {
-    const code = $('access').value;
     form.reset();
-    $('access').value = code;
     for (const [id] of REQUIRED) $(id).removeAttribute('aria-invalid');
     showProblems('', '');
     $('status').textContent = '';
@@ -405,13 +497,11 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
 
   // ---------- start ----------
   paintBoard(boardFromForm(), { fresh: true });
-  fetch('/api/health').then((r) => (r.ok ? r.json() : null)).then((h) => {
-    if (!h) return;
-    mode = h.mode;
-    $('mode').textContent = h.database === false
-      ? 'The studio is not set up yet, so ads cannot be written right now.'
-      : h.mode === 'claude'
-        ? 'Claude drafts the copy. A fact check then makes sure it only uses what is in your brief.'
-        : 'AdMitra\'s Telugu templates write the copy, using only what is in your brief.';
-  }).catch(() => {});
+  paintEngine();
+  health = fetch(apiUrl(apiBase, 'api/health'), { referrerPolicy: 'no-referrer' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((h) => {
+      if (h?.byok) { backend = 'api'; serverMode = h.mode; } else backend = 'browser';
+    }, () => { backend = 'browser'; })
+    .finally(paintEngine);
 }

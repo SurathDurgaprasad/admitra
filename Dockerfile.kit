@@ -1,0 +1,17 @@
+# Optional container for the local kit maker (src/server.js: web form + full kit with PNG posters).
+# The base image already holds the Chromium build that playwright 1.62.1 (pinned in package.json)
+# expects, so posters render inside. The form writes files and has no login, so it is for your own
+# computer only. Publish the port to localhost:
+#   docker build -f Dockerfile.kit -t admitra-kit .
+#   docker run --rm -p 127.0.0.1:3000:3000 -v "$PWD/outputs:/srv/outputs" admitra-kit
+# The public studio (page + API, no files written) is the main Dockerfile.
+FROM mcr.microsoft.com/playwright:v1.62.1-noble
+WORKDIR /srv
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY src ./src
+COPY app/lib ./app/lib
+ENV NODE_ENV=production
+EXPOSE 3000
+USER pwuser
+CMD ["node", "src/cli.js", "serve", "--port", "3000", "--host", "0.0.0.0", "--out", "/srv/outputs"]

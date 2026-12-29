@@ -1,7 +1,7 @@
 {
   "name": "admitra",
   "version": "0.1.0",
-  "description": "Telugu ad studio for small local businesses",
+  "description": "Free, open-source Telugu ad studio for small local businesses",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
@@ -9,9 +9,10 @@
     "serve": "node src/cli.js serve",
     "native-review": "node scripts/native-review.js",
     "example": "node src/cli.js generate --brief examples/vennela-tiffins.yaml --out examples/vennela-tiffins",
-    "new-customer": "node scripts/new-customer.js"
+    "studio": "node src/cli.js studio",
+    "build:pages": "node scripts/build-pages.js"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -26,5 +27,9 @@
   "engines": {
     "node": ">=22"
   },
-  "private": true
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SurathDurgaprasad/admitra.git"
+  }
 }

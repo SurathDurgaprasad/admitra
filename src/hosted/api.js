@@ -1,29 +1,36 @@
-// Hosted studio API (ported from the cloud build's Worker onto this codebase's engine).
-//   GET  /api/health    -> { mode, access }   which copy engine runs; no secrets
-//   GET  /api/usage     -> this month's use for the access code in X-Access-Code
-//   POST /api/generate  -> one ad (same ad.json shape as the CLI), counted against the plan
-// The brief is the same JSON the CLI reads (business_name, offer, ..., *_te fields), validated by
-// normalizeBrief; copy comes from the template engine, or from Claude when ANTHROPIC_API_KEY is set,
-// and always passes the fact guard. Rendering (PNG) is not done here: Workers have no Chromium.
-import { normalizeBrief, BriefError } from '../brief.js';
+// Hosted studio API: free for everyone, no accounts. Runs on Node (src/hosted/node-server.js, used by
+// the Docker image and the Hugging Face Space) and on Cloudflare Workers (worker/index.js).
+//   GET  /api/health    -> { ok, byok, mode, model }   what runs when no key is sent; no secrets
+//   POST /api/generate  -> { ad, usedKey }   one ad (same ad.json shape as the CLI)
+//
+// Bring your own key: when the request carries the header X-Anthropic-Key, Claude writes the copy with
+// THAT key, for that request only. The key is never stored, logged or sent back. Without the header the
+// template engine writes the copy. A server-wide ANTHROPIC_API_KEY is ignored here unless the host opts
+// in with USE_SERVER_KEY=1, so a public demo never spends its owner's money.
+// Copy always passes the fact guard. Rendering (PNG) is not done here: the hosted studio has no Chromium.
+import { normalizeBrief, BriefError } from '../brief-core.js';
 import { generateAd } from '../generate.js';
 import { FactGuardError } from '../factGuard.js';
-import { getProvider } from '../providers/index.js';
-import { planById, PLANS } from '../../app/lib/plans.js';
-import { ALL, CODE_LENGTH, normalizeCode, periods, sha256Hex } from './access.js';
+import { TemplateProvider } from '../providers/template.js';
+import { AnthropicProvider, DEFAULT_MODEL } from '../providers/anthropic.js';
+import { createRateLimiter, clientId, DEFAULT_LIMIT } from './limits.js';
 
 export const BRIEF_BODY_MAX = 8192;
-export const DEFAULT_DAILY_CAP = 200;
+export const KEY_HEADER = 'x-anthropic-key';
+const KEY_RE = /^[\x21-\x7e]{20,400}$/; // printable ASCII, no spaces; Anthropic keys start with sk-ant-
+export const PAGES_ORIGIN = 'https://surathdurgaprasad.github.io';
+const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
-const json = (body, status = 200) =>
+const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers },
   });
 
 // Writing with Claude can take a minute. The response starts at once and sends a space every
 // 15 seconds so phones and proxies keep the connection open; JSON allows leading whitespace.
-function slowJson(work, { intervalMs = 15_000 } = {}) {
+// `redact` is applied to the final text as a last guard so a key can never travel back.
+function slowJson(work, { intervalMs = 15_000, redact = (t) => t } = {}) {
   const { readable, writable } = new TransformStream();
   const writer = writable.getWriter();
   const enc = new TextEncoder();
@@ -32,10 +39,10 @@ function slowJson(work, { intervalMs = 15_000 } = {}) {
     .then((body) => JSON.stringify(body), (err) => JSON.stringify({ error: publicMessage(err) }))
     // Stop the keep-alive as soon as the work is done, even if nobody reads the body any more.
     .finally(() => clearInterval(tick))
-    .then((text) => writer.write(enc.encode(text)))
+    .then((text) => writer.write(enc.encode(redact(text))))
     .then(() => writer.close())
     .catch(() => {});
-  return new Response(readable, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+  return new Response(readable, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 }
 
 function publicMessage(err) {
@@ -43,27 +50,64 @@ function publicMessage(err) {
   return 'Something went wrong while writing the ad. Try again.';
 }
 
-/**
- * deps.usage        usage store (d1Usage(env.DB) in the Worker), or null when the database is not set up
- * deps.env          ANTHROPIC_API_KEY, ADMITRA_MODEL, DAILY_GENERATION_CAP
- * deps.providerFor  (env) -> provider; defaults to Claude when a key is set, else the template engine
- * deps.now          () -> Date (tests)
- */
-export function createHostedApi({ usage, env = {}, providerFor, now = () => new Date(), keepAliveMs } = {}) {
-  const pickProvider = providerFor ?? ((e) => getProvider({ name: e.ANTHROPIC_API_KEY ? 'anthropic' : 'template', env: e }));
+/** Turns an SDK error into a short reason that never contains the key or the request. */
+export function describeClaudeError(err) {
+  const s = err?.status;
+  if (s === 401) return 'Claude did not accept the API key';
+  if (s === 403) return 'this API key is not allowed to use the model';
+  if (s === 429) return 'this API key has reached its rate or spending limit';
+  if (s === 529 || s === 503) return 'Claude is busy right now';
+  if (typeof s === 'number') return `Claude answered with an error (HTTP ${s})`;
+  const own = String(err?.message ?? '');
+  if (own.startsWith('Anthropic provider:')) return own.slice('Anthropic provider:'.length).trim();
+  return 'Claude could not be reached';
+}
 
-  async function customerFor(request) {
-    const code = normalizeCode(request.headers.get('x-access-code'));
-    if (code.length !== CODE_LENGTH) return null;
-    const row = await usage.findCustomer(await sha256Hex(code));
-    if (!row) return null;
-    return { ...row, plan: planById(row.plan) ?? PLANS[0] };
-  }
+/** Wraps a Claude provider so any error it throws carries only a safe, short reason. */
+function withSafeErrors(provider) {
+  return {
+    name: provider.name,
+    model: provider.model,
+    async generateCopy(brief, plan) {
+      try {
+        return await provider.generateCopy(brief, plan);
+      } catch (err) {
+        throw new Error(describeClaudeError(err));
+      }
+    },
+  };
+}
+
+/** The origins allowed to call the API from a browser: the GitHub Pages site, localhost, and ALLOWED_ORIGINS. */
+export function corsHeaders(request, env = {}) {
+  const origin = request.headers.get('origin');
+  if (!origin) return {};
+  const extra = String(env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+  const allowed = origin === PAGES_ORIGIN || LOCAL_ORIGIN.test(origin) || extra.includes(origin);
+  if (!allowed) return { vary: 'Origin' };
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': `content-type, ${KEY_HEADER}`,
+    'access-control-max-age': '600',
+    vary: 'Origin',
+  };
+}
+
+/**
+ * env           ADMITRA_MODEL, RATE_LIMIT_PER_HOUR, ALLOWED_ORIGINS; ANTHROPIC_API_KEY only with USE_SERVER_KEY=1
+ * providerFor   ({ apiKey, model }) -> provider; tests inject a fake Claude client here
+ * limiter       createRateLimiter() result; one per API instance by default
+ */
+export function createHostedApi({ env = {}, providerFor, limiter, keepAliveMs } = {}) {
+  const model = env.ADMITRA_MODEL || DEFAULT_MODEL;
+  const serverKey = env.USE_SERVER_KEY === '1' && env.ANTHROPIC_API_KEY ? env.ANTHROPIC_API_KEY : null;
+  const limits = limiter ?? createRateLimiter({ limit: Number(env.RATE_LIMIT_PER_HOUR) || DEFAULT_LIMIT });
+  const makeProvider = providerFor ?? (({ apiKey, model: m }) => (apiKey ? new AnthropicProvider({ apiKey, model: m }) : new TemplateProvider()));
 
   async function generate(request) {
-    if (!usage) return json({ error: 'The studio is not set up yet.' }, 503);
-    const customer = await customerFor(request);
-    if (!customer) return json({ error: "That access code isn't valid. Check it, or ask AdMitra for a new one." }, 401);
+    const rawKey = request.headers.get(KEY_HEADER)?.trim() || '';
+    if (rawKey && !KEY_RE.test(rawKey)) return json({ error: "That doesn't look like a Claude API key. Check it in the key settings, or remove it to use the templates." }, 400);
 
     const text = await request.text();
     if (new TextEncoder().encode(text).length > BRIEF_BODY_MAX) return json({ error: 'The brief is too long.' }, 413);
@@ -75,58 +119,50 @@ export function createHostedApi({ usage, env = {}, providerFor, now = () => new 
       return json({ error: 'The brief could not be read.' }, 400);
     }
 
-    const { month, day } = periods(now());
-    const cap = Number(env.DAILY_GENERATION_CAP) || DEFAULT_DAILY_CAP;
-    if (!(await usage.take(ALL, day, cap))) return json({ error: "The studio has reached today's limit. Try again tomorrow." }, 429);
-    if (!(await usage.take(customer.id, month, customer.plan.generations))) {
-      await usage.giveBack(ALL, day);
-      return json({ error: `You've used all ${customer.plan.generations} ad packs in your ${customer.plan.name} plan this month.` }, 429);
+    const who = clientId(request);
+    const turn = limits.take(who);
+    if (!turn.ok) {
+      const minutes = Math.ceil(turn.retryAfterSec / 60);
+      return json({ error: `That is a lot of ads in a short time. Try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` }, 429, { 'retry-after': String(turn.retryAfterSec) });
     }
 
-    const provider = pickProvider(env);
+    const apiKey = rawKey || serverKey;
+    const base = makeProvider({ apiKey, model });
+    const provider = apiKey ? withSafeErrors(base) : base;
     return slowJson(async () => {
       try {
         const ad = await generateAd(brief, { provider, strict: false });
-        await usage.logGeneration({
-          customerId: customer.id,
-          provider: ad.meta.provider,
-          model: ad.meta.model,
-          inputTokens: provider.lastUsage?.input_tokens,
-          outputTokens: provider.lastUsage?.output_tokens,
-        });
-        return { ad, used: await usage.used(customer.id, month), limit: customer.plan.generations, plan: customer.plan.name };
+        return { ad, usedKey: rawKey ? 'yours' : serverKey ? 'server' : 'none' };
       } catch (err) {
-        // A pack that fails does not count against the plan or the daily cap.
-        await usage.giveBack(customer.id, month);
-        await usage.giveBack(ALL, day);
+        limits.giveBack(who); // a pack that fails on our side does not count
         console.error('generate failed:', err?.name ?? 'Error');
         throw err;
       }
-    }, keepAliveMs ? { intervalMs: keepAliveMs } : undefined);
+    }, { intervalMs: keepAliveMs, redact: (t) => (apiKey ? t.split(apiKey).join('[redacted]') : t) });
+  }
+
+  async function route(request) {
+    const url = new URL(request.url);
+    if (request.method === 'OPTIONS' && url.pathname.startsWith('/api/')) return new Response(null, { status: 204 });
+    if (url.pathname === '/api/health') {
+      return json({ ok: true, byok: true, mode: serverKey ? 'claude' : 'template', model });
+    }
+    if (url.pathname === '/api/generate') {
+      if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+      return generate(request);
+    }
+    return json({ error: 'Not found' }, 404);
   }
 
   return async function handle(request) {
-    const url = new URL(request.url);
+    let res;
     try {
-      if (url.pathname === '/api/health') {
-        return json({ mode: env.ANTHROPIC_API_KEY ? 'claude' : 'template', access: 'code', database: Boolean(usage) });
-      }
-      if (url.pathname === '/api/usage') {
-        if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
-        if (!usage) return json({ error: 'The studio is not set up yet.' }, 503);
-        const customer = await customerFor(request);
-        if (!customer) return json({ error: "That access code isn't valid." }, 401);
-        const { month } = periods(now());
-        return json({ name: customer.name, plan: customer.plan.name, month, used: await usage.used(customer.id, month), limit: customer.plan.generations });
-      }
-      if (url.pathname === '/api/generate') {
-        if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
-        return await generate(request);
-      }
-      return json({ error: 'Not found' }, 404);
+      res = await route(request);
     } catch (err) {
       console.error('hosted api error:', err?.name ?? 'Error');
-      return json({ error: 'Something went wrong. Try again.' }, 500);
+      res = json({ error: 'Something went wrong. Try again.' }, 500);
     }
+    for (const [k, v] of Object.entries(corsHeaders(request, env))) res.headers.set(k, v);
+    return res;
   };
 }

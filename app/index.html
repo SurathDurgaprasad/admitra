@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdMitra: Telugu ads for local shops</title>
-<meta name="description" content="AdMitra writes a Telugu ad pack for a local shop from a short brief: a video script with a storyboard, poster lines, Instagram and Facebook captions and WhatsApp lines, each with its English meaning.">
+<meta name="description" content="AdMitra is a free, open-source studio that writes a Telugu ad pack for a local shop from a short brief: a video script with a storyboard, poster lines, Instagram and Facebook captions and WhatsApp lines, each with its English meaning.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#20160f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@500;600;700;800&amp;family=Hind+Guntur:wght@400;500;600;700&amp;display=swap">
 <style>:focus-visible{outline:3px solid #b5172f;outline-offset:3px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
 <link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
 <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -21,9 +22,10 @@
     <a class="mark" href="#studio">AdMitra</a>
     <nav class="scroll" aria-label="Sections">
       <a href="#studio">Studio</a>
-      <a href="#plans">Plans</a>
       <a href="#how">How it works</a>
+      <a href="#open">Free and open source</a>
     </nav>
+    <button type="button" class="key-btn" data-open-key aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7 20 3m-3.5 3.5 2.5 2.5m-5-.5 2 2"/></svg><span>Claude key</span></button>
   </div>
 </header>
 
@@ -41,7 +43,7 @@
         <div class="making" id="making" hidden>
           <p class="making-title">Writing your ad</p>
           <ol class="making-steps">
-            <li>Checking your access code</li>
+            <li>Reading your brief</li>
             <li>Script and storyboard</li>
             <li>Poster lines and captions</li>
             <li>WhatsApp lines and fact check</li>
@@ -56,8 +58,10 @@
       <h2 class="brief-title" id="brief-title">This week's offer</h2>
       <p class="hint lead-hint">Type each field in English and add the Telugu if you have it. Only what you write here goes into the ad: prices, discounts and claims must be in the brief to appear anywhere.</p>
 
-      <div class="field"><label for="access">Your access code <small>from your AdMitra plan</small></label>
-        <input id="access" name="access" type="password" autocomplete="off" spellcheck="false" maxlength="24" required aria-required="true"></div>
+      <div class="engine" id="engine">
+        <p class="engine-state" role="status"><b id="engine-label">Template mode</b> <span id="engine-note">Add your Claude key for AI-written results.</span></p>
+        <button type="button" class="ghost engine-btn" id="key-open" data-open-key aria-haspopup="dialog">Add your Claude key</button>
+      </div>
 
       <div class="field"><label for="business_name">Business name</label><div class="pair">
         <input id="business_name" name="business_name" maxlength="80" required aria-required="true" autocomplete="organization" placeholder="Vennela Tiffins">
@@ -102,7 +106,6 @@
         <button type="button" class="link-btn" id="clear">Clear the form</button>
       </div>
       <p class="status" id="status" role="status"></p>
-      <p class="mode" id="mode"></p>
     </form>
   </div>
 </section>
@@ -144,12 +147,44 @@
   </div>
 </section>
 
-<section id="plans" class="plans" aria-labelledby="plans-h">
+<section id="open" class="open" aria-labelledby="open-h">
   <div class="wrap">
-    <h2 id="plans-h">One flat monthly price</h2>
-    <p class="lede">Each plan is a monthly quota of ad packs, revisions included. Unused packs don't carry over.</p>
-    <ul class="plan-row" id="plan-row"></ul>
-    <p class="fine">Proposed launch prices. Payments open when the studio goes live.</p>
+    <div class="open-head">
+      <h2 id="open-h">Free and open source</h2>
+      <p class="lede">AdMitra costs nothing to use and needs no account. The code is on GitHub under the MIT licence: run it on your own computer, change it, or help make the Telugu better.</p>
+      <div class="open-cta">
+        <a class="star" href="https://github.com/SurathDurgaprasad/admitra" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>Star on GitHub</a>
+        <a class="ghost-link" href="https://github.com/SurathDurgaprasad/admitra/blob/main/NATIVE_REVIEW.md" rel="noopener">Help check the Telugu</a>
+      </div>
+    </div>
+    <div class="open-grid">
+      <article class="open-card">
+        <h3>What you get</h3>
+        <ul class="ticks">
+          <li>A video script with a storyboard, timed to the second</li>
+          <li>Poster lines taken word for word from your brief</li>
+          <li>Instagram and Facebook captions with hashtags</li>
+          <li>3 to 5 WhatsApp lines</li>
+          <li>The English meaning under every Telugu line</li>
+          <li>A fact check that stops prices and claims you did not write</li>
+        </ul>
+      </article>
+      <article class="open-card">
+        <h3>Bring your own Claude key</h3>
+        <p>Without a key, AdMitra's Telugu templates write the copy. Add your own Claude API key and Claude writes it instead, still checked against your brief.</p>
+        <p>Your key stays in this browser and goes only with your own requests. Claude usage is billed to your own Anthropic account.</p>
+        <button type="button" class="go small" data-open-key aria-haspopup="dialog">Add your Claude key</button>
+      </article>
+      <article class="open-card slate">
+        <h3>Run it on your computer</h3>
+        <p>You need Node 22 or newer. Then, in a terminal:</p>
+        <pre><code>git clone https://github.com/SurathDurgaprasad/admitra
+cd admitra
+npm install
+node src/cli.js studio</code></pre>
+        <p>Open <code>http://127.0.0.1:7860</code>. The command line also makes PNG posters and storyboard frames; the README shows how.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -165,6 +200,32 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap"><p>AdMitra. Terms, privacy and refund pages are still to be written before launch. The sample shop and its phone number are made up.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>AdMitra is free and open source under the MIT licence. <a href="https://github.com/SurathDurgaprasad/admitra" rel="noopener">Source on GitHub</a>. The sample shop and its phone number are made up.</p></div></footer>
+
+<dialog id="key-dialog" class="keybox" aria-labelledby="key-h" aria-describedby="key-privacy">
+  <form id="key-form" novalidate>
+    <div class="keybox-head">
+      <h2 id="key-h">Your Claude API key</h2>
+      <button type="button" class="x" id="key-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p class="key-state" id="key-state" role="status"></p>
+    <div class="field">
+      <label for="key-input">API key</label>
+      <input id="key-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" aria-describedby="key-hint key-error">
+      <small class="hint" id="key-hint">It starts with sk-ant-. Get a key at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">platform.claude.com/settings/keys</a>.</small>
+      <p class="field-error" id="key-error" hidden></p>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="key-remember">
+      <label for="key-remember">Remember on this device</label>
+    </div>
+    <small class="hint check-hint">Unticked, the key is forgotten when you close this tab.</small>
+    <p class="privacy" id="key-privacy">Your key stays in this browser. It is sent only with your own AI requests and is never stored on our server. Claude usage is billed to your own Anthropic account.</p>
+    <div class="actions">
+      <button type="submit" class="go">Save key</button>
+      <button type="button" class="ghost" id="key-remove">Remove key</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>
