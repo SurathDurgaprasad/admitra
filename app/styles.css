@@ -32,7 +32,6 @@ p{text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--kumkum);outline-offset:3px}
 .hero :focus-visible{outline-color:var(--soot)}
-.plans :focus-visible{outline-color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .lede{max-width:58ch;font-size:17.5px;line-height:1.6}
 small{font-weight:400;color:var(--soft)}
@@ -113,8 +112,7 @@ button{font:700 17px/1.2 var(--text);min-height:50px;padding:12px 22px;border-ra
 .problems:empty{display:none}
 .problems svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--kumkum);stroke-width:2.4;stroke-linecap:round;margin-top:1px}
 .status{margin:0;font-weight:600;line-height:1.5}
-.status:empty,.mode:empty{display:none}
-.mode{margin:0;font-size:14px;line-height:1.5;color:#4d3d2c}
+.status:empty{display:none}
 
 /* the live poster: a hand-painted signboard */
 .board-wrap{position:relative}
@@ -246,15 +244,70 @@ body.no-gloss .en{display:none}
 .save{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:36px}
 .save .hint{max-width:46ch}
 
-/* plans */
-.plans{background:var(--peacock);color:#fff;padding:64px 0}
-.plan-row{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:28px 0 0;align-items:stretch}
-.plan{background:#fff;color:var(--soot);border:3px solid var(--soot);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:8px 8px 0 var(--soot)}
-.plan h3{margin:0}
-.plan .amt{font:800 44px/1.1 var(--display);margin:0}
-.plan .amt small{font:600 16px var(--text);color:#5a4a3a}
-.plan ul{margin:0;padding-left:20px;display:grid;gap:4px;align-content:start}
-.fine{font-size:14px;line-height:1.5;opacity:.92;margin-top:20px}
+/* free and open source: the peacock band, with the run-it-yourself card painted as a slate board */
+.open{background:var(--peacock);color:#fff;padding:64px 0}
+.open-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:end}
+.open-head h2,.open-head .lede{grid-column:1;margin:0}
+.open-head h2{margin-bottom:6px}
+.open-cta{grid-column:2;grid-row:1/3;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.star,.ghost-link{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:3px solid var(--soot)}
+.star{background:var(--haldi);color:var(--soot);box-shadow:4px 4px 0 var(--soot);transition:transform .12s,box-shadow .12s}
+.star svg{width:22px;height:22px;fill:var(--soot)}
+.star:hover{background:#ffc928}
+.star:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--soot)}
+.ghost-link{border-color:#fff;color:#fff}
+.ghost-link:hover{background:#0a484d}
+.open :focus-visible{outline-color:#fff}
+.open-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:32px;align-items:stretch}
+.open-card{background:#fff;color:var(--soot);border:3px solid var(--soot);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:8px 8px 0 var(--soot)}
+.open-card h3{margin:0}
+.open-card p{margin:0}
+.open-card .go{align-self:flex-start;margin-top:auto}
+.open-card :focus-visible{outline-color:var(--kumkum)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks li{position:relative;padding-left:30px;line-height:1.45}
+.ticks li::before{content:"";position:absolute;left:4px;top:3px;width:8px;height:14px;border:solid var(--leaf);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.slate{background:var(--soot);color:var(--rice);border-color:var(--soot);box-shadow:8px 8px 0 #082f33}
+.slate h3{color:var(--haldi)}
+.slate pre{margin:0;background:#2c2219;border:2px dashed #6b5a47;border-radius:10px;padding:14px 16px;overflow-x:auto}
+.slate code{font:600 14.5px/1.7 ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;color:var(--haldi)}
+.slate p code{color:var(--haldi);font-size:14px}
+.slate :focus-visible{outline-color:var(--haldi)}
+button.small{min-height:46px;font-size:16px;padding:10px 18px}
+
+/* Claude key: header button, form panel and dialog */
+.key-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:2px solid var(--haldi);border-radius:10px;background:transparent;color:var(--haldi);font-size:15px;flex:none}
+.key-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.key-btn:hover{background:#3a2a1d}
+.engine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border:2px solid var(--soot);border-radius:12px;padding:12px 14px;background:#fff3c4}
+.engine.on{background:#e4f3ef;border-color:var(--peacock)}
+.engine-state{margin:0;flex:1 1 260px;font-size:15px;line-height:1.5;color:#3f3124}
+.engine-state b{display:inline-block;margin-right:6px;padding:1px 10px;border-radius:999px;background:var(--soot);color:var(--haldi);font-size:14px}
+.engine.on .engine-state b{background:var(--peacock);color:#fff}
+.engine-btn{min-height:46px;font-size:15.5px;padding:8px 16px;border-width:2px}
+
+.keybox{width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:0;border:3px solid var(--soot);border-radius:16px;background:#fffdf6;color:var(--soot);box-shadow:10px 10px 0 var(--soot)}
+.keybox::backdrop{background:rgba(32,22,15,.62)}
+.keybox form{display:grid;gap:12px;padding:22px}
+.keybox-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-22px -22px 4px;padding:14px 14px 14px 22px;background:var(--soot);color:var(--haldi);border-radius:12px 12px 0 0}
+.keybox-head h2{margin:0;font-size:23px}
+.x{min-height:44px;width:44px;padding:0;display:grid;place-content:center;border:2px solid var(--haldi);background:transparent;color:var(--haldi);border-radius:10px}
+.x svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.x:focus-visible{outline-color:var(--haldi)}
+.keybox .field label{font-size:15px}
+.keybox input[type=password]{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.keybox input:focus{border-color:var(--soot);outline:none;box-shadow:0 0 0 3px var(--haldi),0 0 0 5px var(--soot)}
+.keybox .hint{color:#5a4a3a}
+.keybox a{color:var(--peacock);font-weight:600}
+.key-state{margin:0;font-weight:600;line-height:1.5}
+.field-error{margin:2px 0 0;color:#7d0f20;font-weight:600;font-size:14.5px;line-height:1.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px}
+.check input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--peacock);flex:none}
+.check label{font-weight:600;cursor:pointer}
+.check-hint{margin-top:-10px}
+.privacy{margin:0;padding:12px 14px;border-left:6px solid var(--peacock);background:#eef7f5;border-radius:0 10px 10px 0;line-height:1.5}
+.keybox .actions{margin-top:4px}
+.keybox button[hidden]{display:none}
 
 /* how */
 .how{padding:64px 0}
@@ -262,13 +315,17 @@ body.no-gloss .en{display:none}
 .steps li{counter-increment:s;border-top:6px solid var(--haldi);padding-top:16px;max-width:38ch}
 .steps li::before{content:counter(s);font:800 40px/1 var(--display);color:var(--red-text);display:block;margin-bottom:8px}
 .foot{background:var(--soot);color:var(--rice);padding:28px 0;font-size:14px;line-height:1.5}
+.foot a{color:var(--haldi)}
+.foot :focus-visible{outline-color:var(--haldi)}
 
 @media (max-width:900px){
   .hero{padding:52px 0}
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "form";row-gap:26px}
   .stage{position:static;max-width:400px;width:100%;justify-self:center}
   .posts{grid-template-columns:minmax(0,1fr)}
-  .plan-row,.steps{grid-template-columns:minmax(0,1fr)}
+  .open-grid,.steps{grid-template-columns:minmax(0,1fr)}
+  .open-head{grid-template-columns:minmax(0,1fr)}
+  .open-cta{grid-column:1;grid-row:auto;margin-top:12px}
 }
 @media (max-width:600px){
   .wrap{padding:0 16px}
@@ -277,6 +334,10 @@ body.no-gloss .en{display:none}
   .board{box-shadow:6px 6px 0 var(--soot)}
   .stage{max-width:340px}
   .top nav a{padding:11px 8px;font-size:15px}
+  .bar{gap:8px}
+  .key-btn{padding:8px 10px}
+  .key-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .keybox{box-shadow:5px 5px 0 var(--soot)}
   .actions .go{flex:1 1 100%;justify-content:center}
   .actions .ghost{flex:1 1 auto}
   .timeline .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
