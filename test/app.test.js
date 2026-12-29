@@ -57,7 +57,7 @@ function memoryStorage() {
   const m = new Map();
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m };
 }
-const KEY = 'sk-ant-api00-abcdefghijklmnopqrstuvwxyz-not-real';
+const KEY = 'sk-ant-fake-abcdefghijklmnopqrstuvwxyz';
 
 test('the Claude key is kept for the tab unless "Remember on this device" is ticked', () => {
   const session = memoryStorage();

@@ -26,7 +26,7 @@ node --test --test-concurrency=1 test/*.test.js   (with the stand-ins above)
 The one failure is again the real Chromium render in `pipeline.test.js`. Without the stand-ins, only
 `timing.test.js` can load (everything else imports `js-yaml`).
 
-Changed in this run: the access-code, plan, D1 usage and `scripts/new-customer.js` tests were deleted with
+Changed in this run: the customer-gating, plan-limit and D1 usage tests were deleted with
 the code they covered. New and rewritten:
 
 | Test file | Tests | What it covers |

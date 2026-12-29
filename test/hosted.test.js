@@ -13,8 +13,8 @@ import { ENGINE_FILES } from '../src/engine-files.js';
 import { rawBrief } from './helpers.js';
 import worker from '../worker/index.js';
 
-const VISITOR_KEY = 'sk-ant-visitor-0000000000000000000000-not-real';
-const SERVER_KEY = 'sk-ant-server-1111111111111111111111-not-real';
+const VISITOR_KEY = 'sk-ant-fake-visitor-0000000000000000000000';
+const SERVER_KEY = 'sk-ant-fake-server-1111111111111111111111';
 
 /** A fake Anthropic client whose reply is the template engine's copy, so it passes validation and the fact guard. */
 function fakeClient() {
@@ -141,7 +141,7 @@ test('the key never appears in responses or logs, even when Claude fails with it
   assert.ok(body.ad.warnings.some((w) => /Claude did not accept the API key/.test(w)), body.ad.warnings.join('\n'));
   for (const out of [text, healthText, logs]) {
     assert.ok(!out.includes(VISITOR_KEY), 'key leaked');
-    assert.ok(!out.includes('sk-ant-visitor'), 'part of the key leaked');
+    assert.ok(!out.includes('fake-visitor-0000'), 'part of the key leaked');
   }
 });
 
