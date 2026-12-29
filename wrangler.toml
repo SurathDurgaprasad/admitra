@@ -1,8 +1,10 @@
-# Cloudflare Worker for AdMitra. Deployed from GitHub by Cloudflare's Git integration,
-# or by hand with `npx wrangler deploy` once you have said yes.
+# Cloudflare Worker for the hosted AdMitra studio (worker/index.js + app/).
+# This repo never runs `wrangler login` or `wrangler deploy`; the owner does (see HOSTING-PLAN.md).
+# Wrangler is not a dependency: use `npx wrangler@4 ...`.
 name = "admitra"
-main = "worker/index.mjs"
+main = "worker/index.js"
 compatibility_date = "2026-12-01"
+# brief.js imports node:fs/node:path (only the CLI reads files) and the Claude SDK expects Node APIs.
 compatibility_flags = ["nodejs_compat"]
 
 [assets]
@@ -13,17 +15,17 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "admitra"
-database_id = "00000000-0000-0000-0000-000000000000"   # replace with the id that `wrangler d1 create admitra` prints
+database_id = "00000000-0000-0000-0000-000000000000"   # replace with the id `npx wrangler@4 d1 create admitra` prints
 migrations_dir = "migrations"
 
 [vars]
-ADMITRA_MODEL = "claude-opus-5-6"
-DAILY_GENERATION_CAP = "200"   # site-wide ad packs per day, a guard against a surprise API bill
+ADMITRA_MODEL = "claude-opus-5-5"   # used only when the ANTHROPIC_API_KEY secret is set
+DAILY_GENERATION_CAP = "200"        # site-wide ad packs per day, a guard against a surprise API bill
 
-# Writing a pack is mostly waiting on the API, but parsing the reply can pass the
-# Free plan's 10 ms CPU limit. Workers Paid ($5/month) allows 30 s by default.
+# Writing with Claude is mostly waiting on the API, but parsing a long reply can pass the
+# Free plan's 10 ms CPU limit. Workers Paid ($5/month) allows more; uncomment there:
 # [limits]
 # cpu_ms = 30000
 
-# Secret, set in the Cloudflare dashboard (Worker > Settings > Variables and secrets):
-#   ANTHROPIC_API_KEY
+# Secret (optional), set in the Cloudflare dashboard or with `npx wrangler@4 secret put ANTHROPIC_API_KEY`:
+#   ANTHROPIC_API_KEY   without it the template engine writes the copy

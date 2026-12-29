@@ -1,0 +1,4 @@
+Fonts in this folder are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- Anek Telugu (c) The Anek Project Authors, packaged by @fontsource/anek-telugu
+- Noto Sans Telugu (c) Google LLC / The Noto Project Authors, packaged by @fontsource/noto-sans-telugu
+They are copied here so the HTML posters and storyboard render the same on any machine.

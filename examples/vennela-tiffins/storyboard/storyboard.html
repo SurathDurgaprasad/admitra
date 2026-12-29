@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard: Vennela Tiffins</title>
+<style>
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 600; font-display: block; src: url('../assets/fonts/anek-telugu-telugu-600-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 600; font-display: block; src: url('../assets/fonts/anek-telugu-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 800; font-display: block; src: url('../assets/fonts/anek-telugu-telugu-800-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Anek Telugu'; font-style: normal; font-weight: 800; font-display: block; src: url('../assets/fonts/anek-telugu-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-400-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 400; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-telugu-700-normal.woff2') format('woff2'); unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Noto Sans Telugu'; font-style: normal; font-weight: 700; font-display: block; src: url('../assets/fonts/noto-sans-telugu-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --pasupu: #F2B705; --kumkum: #B3122E; --neem: #1F4D3A; --limewash: #F3F5EF; --ink: #1C2038; --clay: #E9DFC7; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; color: var(--ink); background: var(--limewash); line-height: 1.5; }
+a { color: var(--neem); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--kumkum); outline-offset: 2px; }
+.signboard { position: relative; background: var(--kumkum); color: var(--limewash); padding: 28px clamp(16px, 4vw, 48px) 24px; overflow: hidden; }
+.signboard .muggu { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; }
+.signboard > *:not(.muggu) { position: relative; }
+.signboard h1 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 0; color: var(--pasupu); }
+.signboard p { margin: 6px 0 0; max-width: 70ch; }
+main { padding: 24px clamp(16px, 4vw, 48px) 64px; max-width: 1200px; }
+h2 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 26px; margin: 36px 0 10px; }
+.note { background: var(--pasupu); padding: 10px 14px; border-left: 6px solid var(--kumkum); max-width: 75ch; }
+.te { font-size: 1.12em; }
+.en { color: #454a63; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.timeline { display: flex; list-style: none; padding: 0; margin: 18px 0 6px; height: 34px; border: 2px solid var(--ink); }
+.timeline li { display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); font-weight: 700; background: var(--pasupu); min-width: 0; }
+.timeline li:nth-child(even) { background: var(--clay); }
+.timeline li:last-child { border-right: 0; }
+.scale { display: flex; justify-content: space-between; font-size: 14px; margin: 0 0 24px; }
+.scene { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 0; border-top: 2px solid var(--clay); }
+.scene img { border: 2px solid var(--ink); background: var(--clay); }
+.scene h3 { font-family: 'Anek Telugu', 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 800; font-size: 22px; margin: 0 0 8px; text-transform: capitalize; }
+.time { font-family: 'Noto Sans Telugu', 'Nirmala UI', 'Gautami', sans-serif; font-weight: 400; font-size: 15px; text-transform: none; margin-left: 8px; }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 0; max-width: 80ch; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.flag { display: inline-block; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: var(--kumkum); }
+@media (max-width: 640px) { .scene { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+<header class="signboard"><svg class="muggu" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="hdr" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M20 7.199999999999999 Q27.2 12.8 32.8 20 Q27.2 27.2 20 32.8 Q12.8 27.2 7.199999999999999 20 Q12.8 12.8 20 7.199999999999999 Z" fill="none" stroke="#F2B705" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="20" cy="20" r="2.6" fill="#F3F5EF"/>
+  <circle cx="0" cy="0" r="2" fill="#F3F5EF"/><circle cx="40" cy="0" r="2" fill="#F3F5EF"/>
+  <circle cx="0" cy="40" r="2" fill="#F3F5EF"/><circle cx="40" cy="40" r="2" fill="#F3F5EF"/>
+</pattern></defs><rect width="100%" height="100%" fill="url(#hdr)"/></svg><h1>Storyboard: Vennela Tiffins</h1><p>7 scenes, 30s total, friendly tone. Generated by template engine.</p></header>
+<main>
+<p class="note">Every Telugu line below is a draft that needs native-speaker review. Use <a href="../review/review.html">the review checklist</a> to approve each line.</p>
+<ol class="timeline" aria-label="Scene timeline"><li style="flex-grow:4" title="Scene 1: 4s"><span>1</span></li><li style="flex-grow:4" title="Scene 2: 4s"><span>2</span></li><li style="flex-grow:4.5" title="Scene 3: 4.5s"><span>3</span></li><li style="flex-grow:4.5" title="Scene 4: 4.5s"><span>4</span></li><li style="flex-grow:4.5" title="Scene 5: 4.5s"><span>5</span></li><li style="flex-grow:4" title="Scene 6: 4s"><span>6</span></li><li style="flex-grow:4.5" title="Scene 7: 4.5s"><span>7</span></li></ol>
+<div class="scale"><span>0s</span><span>30s</span></div>
+
+<article class="scene" id="scene-1">
+  <img src="frame-01.png" width="180" height="320" alt="Frame for scene 1: Good news for you!">
+  <div>
+    <h3>Scene 1: hook <span class="time">0s to 4s (4s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Warm morning light on the Vennela Tiffins shopfront; the signboard comes into focus.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">మీ కోసం ఒక మంచి వార్త!</span><br><span class="en">Good news for you!</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">మీ కోసం ఒక మంచి వార్త!</span><br><span class="en">Good news for you!</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-2">
+  <img src="frame-02.png" width="180" height="320" alt="Frame for scene 2: Vennela Tiffins">
+  <div>
+    <h3>Scene 2: intro <span class="time">4s to 8s (4s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Owner or staff greets the camera at the Vennela Tiffins counter.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">వెన్నెల టిఫిన్స్ మీకు అందిస్తోంది:</span><br><span class="en">Vennela Tiffins brings you:</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">వెన్నెల టిఫిన్స్</span><br><span class="en">Vennela Tiffins</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-3">
+  <img src="frame-03.png" width="180" height="320" alt="Frame for scene 3: Free filter coffee with every breakfast plate this Sankranti week">
+  <div>
+    <h3>Scene 3: offer <span class="time">8s to 12.5s (4.5s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Hero shot that shows the offer exactly as the brief describes it: Free filter coffee with every breakfast plate this Sankranti week.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం</span><br><span class="en">Free filter coffee with every breakfast plate this Sankranti week</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">ఈ సంక్రాంతి వారం ప్రతి బ్రేక్‌ఫాస్ట్ ప్లేట్‌తో ఫిల్టర్ కాఫీ ఉచితం</span><br><span class="en">Free filter coffee with every breakfast plate this Sankranti week</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-4">
+  <img src="frame-04.png" width="180" height="320" alt="Frame for scene 4: Open from 6:30 AM">
+  <div>
+    <h3>Scene 4: fact <span class="time">12.5s to 17s (4.5s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Close-up that supports this fact from the brief: Open from 6:30 AM.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">ఉదయం 6:30 నుండి తెరిచి ఉంటాం</span><br><span class="en">Open from 6:30 AM</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">ఉదయం 6:30 నుండి తెరిచి ఉంటాం</span><br><span class="en">Open from 6:30 AM</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-5">
+  <img src="frame-05.png" width="180" height="320" alt="Frame for scene 5: Idli, dosa and pesarattu made fresh every morning">
+  <div>
+    <h3>Scene 5: fact <span class="time">17s to 21.5s (4.5s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Close-up that supports this fact from the brief: Idli, dosa and pesarattu made fresh every morning.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు</span><br><span class="en">Idli, dosa and pesarattu made fresh every morning</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">ప్రతి ఉదయం తాజాగా ఇడ్లీ, దోశ, పెసరట్టు</span><br><span class="en">Idli, dosa and pesarattu made fresh every morning</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-6">
+  <img src="frame-06.png" width="180" height="320" alt="Frame for scene 6: Parcel available">
+  <div>
+    <h3>Scene 6: fact <span class="time">21.5s to 25.5s (4s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>Close-up that supports this fact from the brief: Parcel available.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">పార్శిల్ సౌకర్యం ఉంది</span><br><span class="en">Parcel available</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">పార్శిల్ సౌకర్యం ఉంది</span><br><span class="en">Parcel available</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+<article class="scene" id="scene-7">
+  <img src="frame-07.png" width="180" height="320" alt="Frame for scene 7: Call: +91 90000 00012">
+  <div>
+    <h3>Scene 7: cta <span class="time">25.5s to 30s (4.5s)</span></h3>
+    <dl>
+      <dt>Visual</dt><dd>End card: Vennela Tiffins name, phone number +91 90000 00012 and the call to action.</dd>
+      <dt>Voiceover</dt><dd><span class="te" lang="te">మా దగ్గరకు రండి లేదా ముందే ఆర్డర్ చేయడానికి కాల్ చేయండి. ఫోన్: +91 90000 00012</span><br><span class="en">Visit us or call to order ahead. Phone: +91 90000 00012</span></dd>
+      <dt>On screen</dt><dd><span class="te" lang="te">కాల్ చేయండి: +91 90000 00012</span><br><span class="en">Call: +91 90000 00012</span></dd>
+    </dl>
+    <p class="flag">Telugu needs native review</p>
+  </div>
+</article>
+</main>
+</body></html>
