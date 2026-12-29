@@ -85,7 +85,7 @@ import { readAdResponse, scriptRows, adLines } from './lib/view.js';
     const brand = el('div', undefined, 'p-brand');
     brand.append(say('span', board.name, 'p-name'));
     if (board.nameEn && board.nameEn !== board.name) brand.append(say('span', board.nameEn, 'p-loc'));
-    const head = say('p', board.headline, `p-head${board.headline.length > 44 ? ' long' : ''}`);
+    const head = say('p', board.headline, `p-head${board.headline.length > 90 ? ' longer' : board.headline.length > 44 ? ' long' : ''}`);
     const parts = [brand, head];
     if (board.ribbon) parts.push(say('p', board.ribbon, 'p-rib')); else parts.push(el('span'));
     const mid = el('div', undefined, 'p-mid');
