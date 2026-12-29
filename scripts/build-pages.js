@@ -2,7 +2,7 @@
 // Builds the static GitHub Pages site: app/ plus the browser engine (src files listed in
 // src/engine-files.js, copied to engine/), so the studio writes template ads with no backend.
 //   node scripts/build-pages.js [outDir]      (default: _site)
-// When ADMITRA_API_BASE is set (for example your Hugging Face Space URL), config.js points the page at it,
+// When ADMITRA_API_BASE is set (for example your Render URL, https://admitra.onrender.com), config.js points the page at it,
 // and visitors with their own Claude key get Claude-written copy from that API.
 // Plain Node, no packages, so the Pages workflow needs no npm install.
 import fs from 'node:fs';

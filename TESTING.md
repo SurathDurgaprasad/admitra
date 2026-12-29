@@ -9,6 +9,24 @@ npm test            # node --test --test-concurrency=1 "test/*.test.js"  (13 fil
 
 Runs on Node's built-in test runner; no extra test framework. The render test (`test/pipeline.test.js`) starts headless Chromium through Playwright and takes about 3 seconds. The suite makes **no network calls**: the Anthropic provider is tested with a fake client object passed in as `client`, the web-form tests bind to `127.0.0.1` on a random port and close the server afterwards, and the CLI tests run with `ANTHROPIC_API_KEY` cleared.
 
+## Run on 2026-12-29 (backend host moved to Render, branch render-free)
+
+Linux, Node v22, with the real `node_modules` (no stand-ins). No Chromium.
+
+```
+npm test
+ℹ tests 88
+ℹ pass 87
+ℹ fail 1
+```
+
+The one failure is the real Chromium render in `pipeline.test.js` (Chromium is not installed here).
+`node --check` passes for `app/*.js`, `app/lib/*.js` and `worker/index.js`. Smoke test: started the studio
+the way the Dockerfile does with `PORT=10123`; `/api/health` answered
+`{"ok":true,"byok":true,"mode":"template","model":"claude-opus-5-5"}` and `/` answered 200. `render.yaml`
+parses as YAML with the keys from Render's Blueprint spec. The image was not built here (no Docker) and the
+service has not run on Render yet.
+
 ## Run on 2026-12-29 (open-source conversion, branch open-source)
 
 Linux, Node v22.24.0, **no `node_modules`** (installs were not allowed). Same two local stand-ins as the
@@ -105,7 +123,7 @@ Date: **2026-12-27**, Windows 11, Node v24.15.0, playwright 1.62.1 (Chromium rev
 
 ## Known gaps
 
-- **The hosted studio has not run on Hugging Face, GitHub Pages or Cloudflare.** It was exercised under Node
+- **The hosted studio has not run on Render, GitHub Pages or Cloudflare.** It was exercised under Node
   only. The optional Worker bundles the Claude SDK and needs `nodejs_compat`, which `wrangler.toml` sets;
   check with `npx wrangler@4 deploy --dry-run` first.
 - **The studio page has not been opened in a real browser since the Claude key dialog was added.** Check the

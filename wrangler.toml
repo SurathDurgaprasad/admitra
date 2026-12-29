@@ -1,5 +1,5 @@
 # Optional free deployment on Cloudflare Workers (Free plan, no card, no database): the studio page in
-# app/ plus the API (worker/index.js). The recommended free setup is GitHub Pages + a Hugging Face Space
+# app/ plus the API (worker/index.js). The recommended free setup is GitHub Pages + a free Render web service
 # (see HOSTING.md); this file is for people who prefer Cloudflare.
 # Wrangler is not a dependency: use `npx wrangler@4 deploy` on your own machine.
 name = "admitra"
@@ -20,4 +20,4 @@ RATE_LIMIT_PER_HOUR = "30"          # ad packs per visitor address per hour (in 
 
 # Writing with Claude is mostly waiting on the network, but parsing a long reply can pass the Free plan's
 # 10 ms CPU limit now and then. If that happens, the page shows an error and the visitor can try again;
-# the Hugging Face Space has no such limit.
+# the Render web service has no such limit.

@@ -1,6 +1,6 @@
 // The hosted studio on plain Node: serves the studio page (app/), the browser engine (engine/*.js,
 // from src/), and the API (/api/*, src/hosted/api.js). This is what the Docker image and the
-// Hugging Face Space run:  node src/cli.js studio --port 7860 --host 0.0.0.0
+// Render web service run:  node src/cli.js studio --port $PORT --host 0.0.0.0
 // No accounts, nothing written to disk. Visitors bring their own Claude key (see api.js).
 import http from 'node:http';
 import fs from 'node:fs';

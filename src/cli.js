@@ -26,7 +26,7 @@ Options:
 
 Commands:
   serve         local web form that writes the full kit (PNG posters included) to --out
-  studio        the hosted studio page and API (app/ + /api/*), as on the Hugging Face Space.
+  studio        the hosted studio page and API (app/ + /api/*), as on the Render web service.
                 Visitors bring their own Claude key; nothing is written to disk. Port defaults to $PORT or 7860
 `;
 
