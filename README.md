@@ -15,9 +15,19 @@ Copy comes from a deterministic template engine by default. An optional Claude p
 
 All businesses and phone numbers in this repo are invented (`+91 90000 000XX`).
 
+Two ways to run it:
+
+- **On your computer** (CLI or local web form): the full kit above, PNGs included.
+- **Hosted studio** for paying shops (carried over from the cloud build): a Cloudflare Worker serves `app/`
+  (landing page, plans, studio form) and `/api/generate`, which checks the shop's **access code** and
+  **monthly plan limit** (Starter ₹1,499, Business ₹4,999, Premium ₹9,999 a month; proposed prices) and
+  returns the ad as `ad.json` (script, captions, WhatsApp lines, poster copy). No PNGs there: Workers have no
+  Chromium. See [HOSTING-PLAN.md](HOSTING-PLAN.md).
+
 ## Setup
 
-Requirements: Node 20 or newer (tested on Node 24, Windows 11). Everything installs locally into `node_modules/`; nothing global.
+Requirements: Node 22 or newer (tested on Node 24, Windows 11; the test glob and the `node:sqlite` hosted-studio
+tests need 22+). Everything installs locally into `node_modules/`; nothing global.
 
 ```bash
 npm install
@@ -53,7 +63,8 @@ Flags: `--no-render` skips Chromium; `--strict` makes the run fail when LLM copy
 node src/cli.js serve --port 3000     # http://127.0.0.1:3000, Ctrl+C to stop
 ```
 
-The form binds to 127.0.0.1 only. Each English field has an optional Telugu field next to it; facts go one per line as `English | Telugu`. Results are written to `outputs/<business>-<timestamp>/` and linked from the result page.
+The form binds to 127.0.0.1 only (`--host` changes that; only use `0.0.0.0` inside a container whose port is
+published to localhost, as the [Dockerfile](Dockerfile) does). Each English field has an optional Telugu field next to it; facts go one per line as `English | Telugu`. Results are written to `outputs/<business>-<timestamp>/` and linked from the result page.
 
 ### Brief format
 
@@ -89,6 +100,23 @@ hashtags: [VennelaTiffins]
 | `render-report.json` | Font check, shaping probe and headline-fit results from Chromium |
 | `assets/fonts/` | The bundled OFL fonts the HTML uses |
 
+### Hosted studio (Cloudflare Worker)
+
+`worker/index.js` serves `app/` as static assets and sends `/api/*` to `src/hosted/api.js`:
+
+| Route | Who | Purpose |
+|---|---|---|
+| `GET /api/health` | anyone | `{ mode: "template" \| "claude", access: "code", database }`, no secrets |
+| `GET /api/usage` | shop (header `X-Access-Code`) | this month's packs used and the plan limit |
+| `POST /api/generate` | shop (header `X-Access-Code`) | body = a brief as JSON (same fields as the YAML above); answers `{ ad, used, limit, plan }` |
+
+The brief goes through `normalizeBrief`, copy through `generateAd` (template engine, or Claude when the
+`ANTHROPIC_API_KEY` secret is set) and the fact guard, exactly as in the CLI. Limits: a monthly pack quota per
+plan and a site-wide `DAILY_GENERATION_CAP`; a pack that fails is given back. The response starts at once and
+sends a space every 15 seconds while Claude writes, so phones keep the connection. Make a customer with
+`node scripts/new-customer.js "Shop name" starter|business|premium` (prints the code once and the SQL; only the
+code's SHA-256 is stored). Deploy steps are in [HOSTING-PLAN.md](HOSTING-PLAN.md).
+
 ## Environment variables
 
 All optional; see [.env.example](.env.example). Secrets are read from the environment only and never written to outputs.
@@ -99,6 +127,9 @@ All optional; see [.env.example](.env.example). Secrets are read from the enviro
 | `ADMITRA_MODEL` | Model for the Anthropic provider (default `claude-opus-5-5`). |
 | `ADMITRA_PROVIDER` | Default provider when `--provider` is not given (`template` or `anthropic`). |
 | `ADMITRA_CHROMIUM_PATH` | Chrome/Chromium executable to use if Playwright's own build is missing. |
+| `DAILY_GENERATION_CAP` | Hosted studio only (`wrangler.toml`): site-wide ad packs per day, default 200. |
+
+The hosted Worker reads `ANTHROPIC_API_KEY` as a Cloudflare secret and `ADMITRA_MODEL` from `wrangler.toml`.
 
 ## Architecture
 
@@ -120,6 +151,10 @@ brief.yaml/json or web form
   src/review.js       review CSV + HTML checklist
   src/server.js       local web form (node:http)
   src/cli.js          generate | validate | serve
+  src/hosted/         hosted studio API: access codes, plan limits, D1 usage store (api.js, access.js)
+  worker/index.js     Cloudflare Worker entry: app/ static assets + /api/*
+  app/                studio page; app/lib holds code shared with src/ (brief-form.js, plans.js, view.js)
+  migrations/         D1 schema for customers, usage counters, token log
   scripts/native-review.js   builds NATIVE_REVIEW.md by scanning the project for Telugu
 ```
 
@@ -144,6 +179,15 @@ The woff2 files are copied into each output's `assets/fonts/` (with the OFL noti
 ### Design
 
 The visual language borrows from hand-painted Telugu shop boards: turmeric (pasupu) yellow boards, kumkum red borders, a neem-green phone plate, and a muggu (kolam) dot lattice as the one decorative element. Headlines auto-shrink to fit their box, and the fit result is recorded.
+
+## Not carried over from the cloud build
+
+The cloud build (`main` history) had its own generator with a different brief and pack format (price, MRP,
+category, language, an "idea" section), a Pillow + ffmpeg renderer (`scripts/render_assets.py`) that made a
+1080x1350 poster, a status image and a silent 15 s MP4, a hand-written Kesari Kunda Biryani sample pack, and a
+live poster preview in the browser. They were left out because they are a second implementation of what this
+engine does (template/Claude copy, Chromium rendering, which shapes Telugu conjuncts correctly) with its own
+Telugu text. The 15 s video and the in-browser poster preview are the features worth porting later.
 
 ## Tests
 
